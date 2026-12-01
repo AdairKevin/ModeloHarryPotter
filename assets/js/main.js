@@ -33,13 +33,37 @@ if (music) {
 }
 
 /* Sobre */
-document.getElementById("openEnvelope").addEventListener("click", () => {
-  document.querySelector(".envelope").classList.add("open");
-  if (music) music.play().catch(() => {});
-  setTimeout(() => {
-    document.getElementById("envelopeScreen").classList.add("fade-out");
-    document.getElementById("invitationContent").classList.remove("hidden");
-  }, 1200);
+/* Se rompe el sello, se abre la solapa, sube la carta y después se lee la carta con tinta animada */
+document.getElementById("openEnvelope").addEventListener(
+  "click",
+  () => {
+    document.querySelector(".envelope").classList.add("open");
+    if (music) music.play().catch(() => {});
+    setTimeout(() => {
+      document.getElementById("invitationContent").classList.remove("hidden");
+      document.getElementById("envelopeScreen").classList.add("fade-out");
+      window.scrollTo({ top: 0, behavior: "instant" });
+      const carta = document.getElementById("carta");
+      // La tinta empieza cuando termina el acercamiento (~1.4 s)
+      carta.querySelectorAll(".tinta").forEach((linea, i) => (linea.style.animationDelay = 1.4 + i * 0.55 + "s"));
+      carta.classList.add("leyendo");
+    }, 1900);
+  },
+  { once: true }
+);
+
+/* Al dar clic al final de la carta: baja suave a la invitación y luego quita la carta para no poder regresar */
+document.querySelector(".carta-desliza").addEventListener("click", (e) => {
+  e.preventDefault();
+  const invitacion = document.getElementById("invitacion");
+  invitacion.scrollIntoView({ behavior: "smooth" });
+  const inicio = Date.now();
+  (function esperar() {
+    // Termina cuando la invitación llega arriba (o a los 2 s, por si el navegador no anima)
+    if (Math.abs(invitacion.getBoundingClientRect().top) > 2 && Date.now() - inicio < 2000) return requestAnimationFrame(esperar);
+    document.getElementById("carta").remove();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  })();
 });
 
 /* Galería */

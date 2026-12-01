@@ -7,9 +7,21 @@
     "inicio": "2027-01-01T16:00"
   },
   "sobre": {
-    "sello": "H",
-    "instruccion": "Toca el sello para abrir",
-    "botonAria": "Abrir invitación"
+    "instruccion": "Rompe el sello para leer tu carta",
+    "botonAria": "Abrir la carta"
+  },
+  "carta": {
+    "escudo": "./assets/recursos/escudo.png",
+    "escudoAlt": "Escudo de Hogwarts",
+    "direccion": "A quien recibe esta lechuza",
+    "saludo": "Estimado invitado:",
+    "parrafos": [
+      "Nos complace informarle que ha sido seleccionado para asistir a los XV años de Nombre: una noche llena de magia."
+    ],
+    "despedida": "Con cariño,",
+    "firma": "Nombre",
+    "cargo": "La festejada",
+    "boton": "Da clic para ver los detalles de la invitación"
   },
   "portada": {
     "foto": "./assets/img/portada.jpg",

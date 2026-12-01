@@ -14,17 +14,60 @@
     <!-- Todos los textos se editan en contenido.json; aquí solo van variables -->
     <template id="plantilla">
       <!-- 1. SOBRE DE BIENVENIDA -->
+      <!-- 1. SOBRE DE PERGAMINO: al romper el sello se abre la solapa y sale la carta -->
       <div class="envelope-screen" id="envelopeScreen">
         <div class="envelope">
-          <div class="envelope-flap"></div>
-          <button class="wax-seal" id="openEnvelope" aria-label="{{sobre.botonAria}}">{{sobre.sello}}</button>
+          <div class="sobre-fondo"></div>
+          <!-- Lo que se lee de la carta cuando sale del sobre (usa los datos de la portada) -->
+          <div class="sobre-carta">
+            <img class="sobre-carta-escudo" src="{{carta.escudo}}" alt="" />
+            <p class="sobre-carta-evento">{{portada.evento}}</p>
+            <p class="sobre-carta-nombre">{{portada.nombre}}</p>
+          </div>
+          <div class="sobre-cuerpo">
+            <svg viewBox="0 0 100 75" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 0 L50 37.5 L100 0 M0 75 L50 36 L100 75" />
+            </svg>
+          </div>
+          <div class="sobre-solapa">
+            <div class="solapa-papel"></div>
+          </div>
+          <button class="wax-seal" id="openEnvelope" aria-label="{{sobre.botonAria}}">
+            <img src="./assets/img/sello.webp" alt="" />
+          </button>
         </div>
         <p class="envelope-hint">{{sobre.instruccion}}</p>
       </div>
 
+      <!-- Filtro que rasga las orillas del pergamino de la carta -->
+      <svg class="filtros" aria-hidden="true">
+        <filter id="papel-roto">
+          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" seed="7" />
+          <feDisplacementMap in="SourceGraphic" scale="16" />
+        </filter>
+      </svg>
+
       <main class="content hidden" id="invitationContent">
+        <!-- CARTA DE BIENVENIDA: las líneas aparecen como tinta, una tras otra -->
+        <section class="section-carta" id="carta">
+          <div class="carta-papel" aria-hidden="true"></div>
+          <div class="carta-texto">
+            <img class="carta-escudo tinta" src="{{carta.escudo}}" alt="{{carta.escudoAlt}}" />
+            <p class="carta-direccion tinta">{{carta.direccion}}</p>
+            <p class="tinta">{{carta.saludo}}</p>
+            {{#carta.parrafos}}<p class="tinta">{{.}}</p>{{/carta.parrafos}}
+            <p class="tinta">{{carta.despedida}}</p>
+            <p class="carta-firma tinta">{{carta.firma}}</p>
+            <p class="carta-cargo tinta">{{carta.cargo}}</p>
+          </div>
+          <a class="carta-desliza tinta" href="#invitacion">
+            {{carta.boton}}
+            <span class="flecha" aria-hidden="true"></span>
+          </a>
+        </section>
+
         <!-- 2. HOME -->
-        <section class="section-home">
+        <section class="section-home" id="invitacion">
           <img class="home-img" src="{{portada.foto}}" alt="{{portada.fotoAlt}}" />
           <div class="home-title">
             <p class="home-evento">{{portada.evento}}</p>
