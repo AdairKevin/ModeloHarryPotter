@@ -18,7 +18,7 @@ const timer =
     if (d === 0) clearInterval(timer);
   }, 1000);
 
-/* Música: solo suena cuando el invitado toca la esfera; tocarla otra vez pausa */
+/* Música: solo suena cuando el invitado toca la snitch; tocarla otra vez pausa */
 const music = document.getElementById("music");
 const playPauseBtn = document.getElementById("playPauseBtn");
 const progressBar = document.getElementById("progressBar");
@@ -105,7 +105,7 @@ if ("IntersectionObserver" in window) {
   escenas.forEach((escena) => vigia.observe(escena));
 } else escenas.forEach((escena) => escena.classList.add("en-vista"));
 
-/* Bóveda: la rueda gira, la puerta se abre y luego aparece la información de regalos */
+/* Gringotts: la rueda gira, la puerta se abre y luego aparece la información de regalos */
 const bovedaPuerta = document.getElementById("bovedaPuerta");
 if (bovedaPuerta) {
   const boveda = bovedaPuerta.closest(".boveda");
@@ -135,7 +135,7 @@ const abrirMapa = document.getElementById("abrirMapa");
 if (abrirMapa) {
   abrirMapa.addEventListener("click", () => {
     const formulario = document.getElementById("rsvpForm");
-    document.getElementById("mapaEncantado").classList.add("abierto");
+    document.getElementById("mapaMerodeador").classList.add("abierto");
     abrirMapa.setAttribute("aria-expanded", "true");
     formulario.inert = false;
     setTimeout(() => formulario.querySelector("input").focus({ preventScroll: true }), 1300);

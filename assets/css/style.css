@@ -8,15 +8,13 @@
   align-items: center;
   justify-content: center;
   gap: 48px;
-  background-image: url("../img/fondo.webp");
+  background-image: url("../recursos/fondo.jpg");
   background-size: cover;
   background-position: center;
-  overflow: hidden; /* el sobre abierto mide más que la pantalla: sin esto el celular se aleja */
-  transition: opacity 1.1s ease 0.45s, visibility 0s 1.6s;
+  transition: opacity 1.1s ease 0.45s;
 }
 .envelope-screen.fade-out {
   opacity: 0;
-  visibility: hidden;
   pointer-events: none;
 }
 .envelope {
@@ -62,7 +60,7 @@
 .sobre-cuerpo,
 .solapa-papel,
 .sobre-carta {
-  background: url("../img/pergamino.webp") center / cover, var(--color-pergamino);
+  background: url("../recursos/textura sobre.png") center / cover, var(--color-pergamino);
 }
 .sobre-fondo {
   position: absolute;
@@ -366,7 +364,7 @@
 /* Line-height y padding amplios: con el texto recortado al degradado, las letras altas se cortaban */
 .home-evento {
   padding-top: 0.15em;
-  font-family: var(--font-magia);
+  font-family: var(--font-hp);
   font-size: 5.5rem;
   line-height: 1.25;
 }
@@ -490,7 +488,7 @@
 }
 
 /* ===== MÚSICA: "Un hechizo para escuchar" ===== */
-/* Fondo del gran salón de noche. Sube 260px sobre la portada (el título queda sobre la foto oscurecida),
+/* Fondo del Gran Comedor de noche. Sube 260px sobre la portada (el título queda sobre la foto oscurecida),
    arriba se funde con la foto y abajo con el pergamino de la sección siguiente */
 .section-music {
   position: relative;
@@ -510,7 +508,7 @@
   color: #efe3c4;
   isolation: isolate; /* para que el campo y las estrellas queden entre el fondo y el contenido */
 }
-/* Cielo nocturno de noche: la foto de día se tiñe de azul nocturno (multiply) y el cielo se oscurece */
+/* Campo de Quidditch de noche: la foto de día se tiñe de azul nocturno (multiply) y el cielo se oscurece */
 .section-music::before {
   content: "";
   position: absolute;
@@ -519,7 +517,7 @@
   background:
     linear-gradient(to bottom, rgba(10, 8, 25, 0.85), rgba(10, 8, 25, 0.2) 45%, rgba(10, 8, 25, 0.45)),
     linear-gradient(rgba(22, 28, 80, 0.75), rgba(22, 28, 80, 0.75)),
-    url("../img/cielo.webp") center 30% / cover;
+    url("../recursos/campo de Quidditch.png") center 40% / cover;
   background-blend-mode: normal, multiply, normal;
   -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 80%, transparent);
   mask-image: linear-gradient(transparent, #000 18%, #000 80%, transparent);
@@ -543,7 +541,7 @@
   position: relative;
 }
 .section-music h2 {
-  font-size: clamp(1.8rem, 8vw, 2.4rem);
+  font-size: 2.4rem;
   line-height: 1.2;
   color: #e9cf86;
 }
@@ -556,8 +554,8 @@
   color: #d9c9a3;
 }
 
-/* Esfera: botón de reproducir. Flota siempre; al sonar gira, brilla y suelta polvo dorado */
-.esfera {
+/* Snitch: botón de reproducir. Flota siempre; al sonar gira, brilla y suelta polvo dorado */
+.snitch {
   display: block;
   width: min(72vw, 280px);
   margin: 72px auto 0; /* deja lugar al globo de ayuda */
@@ -568,38 +566,35 @@
   animation: revolotear 3.2s ease-in-out infinite;
   -webkit-tap-highlight-color: transparent;
 }
-.esfera:focus-visible {
+.snitch:focus-visible {
   outline: 1px dashed #e9cf86;
   outline-offset: 6px;
 }
-.esfera-svg {
+.snitch-svg {
   display: block;
   width: 100%;
   overflow: visible;
   transition: filter 0.8s;
 }
-.anillo {
-  transform-origin: 120px 62px;
-  animation: girar 18s linear infinite;
-}
-.chispas {
-  animation: titilar 2.4s ease-in-out infinite alternate;
+.ala {
+  transform-origin: 106px 62px;
+  animation: aletear 1.4s ease-in-out infinite alternate;
 }
 .grabado {
   transform-origin: 120px 62px;
 }
-/* Brillo de la esfera encendida: es su luz mágica, pedida en el diseño */
-.sonando .esfera-svg {
+/* Brillo de la snitch encendida: es su luz mágica, pedida en el diseño */
+.sonando .snitch-svg {
   filter: drop-shadow(0 0 14px rgba(242, 205, 92, 0.75));
 }
-.sonando .anillo {
-  animation-duration: 5s;
+.sonando .ala {
+  animation-duration: 0.18s;
 }
 .sonando .grabado {
   animation: girar 3s linear infinite;
 }
-/* Polvo dorado que sale de la esfera mientras suena */
-.esfera::after {
+/* Polvo dorado que sale de la snitch mientras suena */
+.snitch::after {
   content: "";
   position: absolute;
   left: 50%;
@@ -616,15 +611,15 @@
   transition: opacity 0.8s;
   pointer-events: none;
 }
-.esfera {
+.snitch {
   position: relative;
 }
-.sonando .esfera::after {
+.sonando .snitch::after {
   opacity: 1;
   animation: polvo 2.6s linear infinite;
 }
-/* Globo transparente tipo cristal con flecha hacia la esfera */
-.esfera-tip {
+/* Globo transparente tipo cristal con flecha hacia la snitch */
+.snitch-tip {
   position: absolute;
   bottom: calc(100% + 14px);
   left: 50%;
@@ -643,7 +638,7 @@
   transition: opacity 0.5s;
   animation: tip 2.4s ease-in-out infinite;
 }
-.esfera-tip::after {
+.snitch-tip::after {
   content: "";
   position: absolute;
   top: 100%;
@@ -652,7 +647,7 @@
   border: 7px solid transparent;
   border-top-color: rgba(233, 207, 134, 0.45);
 }
-.tocada .esfera-tip {
+.tocada .snitch-tip {
   opacity: 0;
   animation: none;
 }
@@ -727,18 +722,17 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .section-music::after,
-  .esfera,
-  .anillo,
-  .chispas,
+  .snitch,
+  .ala,
   .sonando .grabado,
-  .sonando .esfera::after {
+  .sonando .snitch::after {
     animation: none;
   }
 }
 
 /* =====================================================================
    ESCENARIOS DESPUÉS DE LA MÚSICA
-   Paleta del recorrido en variables.css: --noche-negro, --noche-borgona, --noche-oro, --noche-pergamino, --noche-morado
+   Paleta del recorrido en variables.css: --hp-negro, --hp-borgona, --hp-oro, --hp-pergamino, --hp-morado
    ===================================================================== */
 [hidden] {
   display: none !important;
@@ -756,17 +750,16 @@
   overflow: hidden;
   isolation: isolate;
   padding: 72px 24px;
-  background: var(--noche-negro);
-  color: var(--noche-pergamino);
+  background: var(--hp-negro);
+  color: var(--hp-pergamino);
 }
 .escena h2 {
-  font-size: clamp(1.6rem, 7.4vw, 2.3rem); /* Cinzel es ancha: en celular baja para no cortar palabras largas */
-  overflow-wrap: break-word;
+  font-size: 2.3rem;
   line-height: 1.15;
-  color: var(--noche-oro);
+  color: var(--hp-oro);
 }
 .escena .subtitulo {
-  color: var(--noche-oro);
+  color: var(--hp-oro);
 }
 .escena-intro {
   max-width: 32ch;
@@ -795,10 +788,10 @@
   display: inline-block;
   margin-top: 16px;
   padding: 12px 26px;
-  border: 1px solid var(--noche-oro);
+  border: 1px solid var(--hp-oro);
   border-radius: 999px;
   background: linear-gradient(180deg, rgba(215, 183, 122, 0.25), rgba(215, 183, 122, 0.08));
-  color: var(--noche-pergamino);
+  color: var(--hp-pergamino);
   font: inherit;
   font-size: 1.05rem;
   text-decoration: none;
@@ -814,14 +807,14 @@
 .boton-oro:focus-visible,
 .boveda-puerta:focus-visible,
 .menu-boton:focus-visible {
-  outline: 2px solid var(--noche-oro);
+  outline: 2px solid var(--hp-oro);
   outline-offset: 4px;
 }
 
 /* ===== DEDICATORIA: el pergamino se oscurece hacia la noche del siguiente escenario ===== */
 .section-palabras.escena {
   padding: 40px 32px 150px;
-  background: linear-gradient(var(--color-bg) 50%, var(--noche-negro));
+  background: linear-gradient(var(--color-bg) 50%, var(--hp-negro));
   color: var(--color-tinta);
 }
 .section-palabras p {
@@ -839,16 +832,16 @@
   height: 14px;
   margin: 0 auto 20px;
   background:
-    radial-gradient(circle, var(--noche-oro) 0 3px, transparent 4px) center / 14px 14px no-repeat,
-    linear-gradient(90deg, transparent, var(--noche-oro), transparent) center / 100% 1px no-repeat;
+    radial-gradient(circle, var(--hp-oro) 0 3px, transparent 4px) center / 14px 14px no-repeat,
+    linear-gradient(90deg, transparent, var(--hp-oro), transparent) center / 100% 1px no-repeat;
 }
 
-/* ===== REGALOS · LA BÓVEDA: salón de mármol con columnas y una bóveda dorada ===== */
-.escena-tesoreria {
+/* ===== REGALOS · GRINGOTTS: salón de mármol con columnas y una bóveda dorada ===== */
+.escena-gringotts {
   background:
     radial-gradient(ellipse at 50% 58%, rgba(215, 183, 122, 0.2), transparent 55%),
     repeating-linear-gradient(90deg, transparent 0 9%, rgba(232, 213, 169, 0.07) 9% 11%, transparent 11% 20%),
-    linear-gradient(var(--noche-negro), #1c1620 55%, var(--noche-negro));
+    linear-gradient(var(--hp-negro), #1c1620 55%, var(--hp-negro));
 }
 .boveda {
   position: relative;
@@ -907,7 +900,7 @@
   margin-top: 16px;
   font-family: var(--font-carta);
   font-style: italic;
-  color: var(--noche-oro);
+  color: var(--hp-oro);
   transition: opacity 0.4s;
 }
 .abierta + .boveda-ayuda {
@@ -943,7 +936,7 @@
   background:
     radial-gradient(circle at 14% 20%, rgba(255, 190, 100, 0.22), transparent 16%),
     radial-gradient(circle at 86% 20%, rgba(255, 190, 100, 0.22), transparent 16%),
-    linear-gradient(var(--noche-negro), #1d1622 45%, #261c25 70%, var(--noche-negro));
+    linear-gradient(var(--hp-negro), #1d1622 45%, #261c25 70%, var(--hp-negro));
 }
 .estacion {
   max-width: 380px;
@@ -952,11 +945,11 @@
 .anden {
   display: inline-block;
   padding: 8px 20px;
-  border: 1px solid var(--noche-oro);
+  border: 1px solid var(--hp-oro);
   background: #1a1410;
   font-family: var(--font-carta);
   font-size: 1.15rem;
-  color: var(--noche-oro);
+  color: var(--hp-oro);
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
 }
 .tren-caja {
@@ -1011,7 +1004,7 @@
 /* Franja vino arriba como fondo (no como borde) para que respete las esquinas redondeadas */
 .boleto-cuerpo,
 .boleto-talon {
-  background: linear-gradient(var(--noche-borgona) 0 10px, var(--noche-pergamino) 10px);
+  background: linear-gradient(var(--hp-borgona) 0 10px, var(--hp-pergamino) 10px);
 }
 .boleto-cuerpo {
   flex: 1;
@@ -1056,19 +1049,19 @@
 .boleto-talon b {
   font-family: var(--font-carta);
   font-size: 1.5rem;
-  color: var(--noche-borgona);
+  color: var(--hp-borgona);
 }
 .boleto-tipo {
   font-size: 0.8rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--noche-borgona);
+  color: var(--hp-borgona);
 }
 .boleto-salon {
   margin-top: 2px;
   font-size: 1.5rem;
   line-height: 1.15;
-  color: var(--noche-borgona);
+  color: var(--hp-borgona);
 }
 .boleto-direccion {
   margin-top: 4px;
@@ -1090,8 +1083,8 @@
   font-weight: 600;
 }
 .boleto .boton-oro {
-  border-color: var(--noche-borgona);
-  background: var(--noche-borgona);
+  border-color: var(--hp-borgona);
+  background: var(--hp-borgona);
 }
 /* Al tocar "Ver ubicación": el botón se sella y suelta una bocanada de vapor */
 .boton-oro.pitando {
@@ -1133,7 +1126,7 @@
   font-family: var(--font-carta);
   font-size: 2rem;
   line-height: 1;
-  color: var(--noche-oro);
+  color: var(--hp-oro);
   font-variant-numeric: tabular-nums;
 }
 .time_txt {
@@ -1146,14 +1139,14 @@
 
 /* ===== VESTIMENTA: nota en pergamino ===== */
 .escena-vestimenta {
-  background: linear-gradient(var(--noche-negro), #241b2a 50%, var(--noche-negro));
+  background: linear-gradient(var(--hp-negro), #241b2a 50%, var(--hp-negro));
 }
 .nota-pergamino {
   max-width: 340px;
   margin: 22px auto 0;
   padding: 26px 24px;
   border-radius: 4px;
-  background: var(--noche-pergamino);
+  background: var(--hp-pergamino);
   box-shadow: inset 0 0 30px rgba(110, 60, 15, 0.4), 0 12px 24px rgba(0, 0, 0, 0.5);
   font-family: var(--font-carta);
   font-size: 1.15rem;
@@ -1165,7 +1158,7 @@
 .escena-arbol {
   background:
     radial-gradient(ellipse at 50% 40%, rgba(74, 23, 39, 0.45), transparent 60%),
-    linear-gradient(var(--noche-negro), var(--noche-morado) 50%, var(--noche-negro));
+    linear-gradient(var(--hp-negro), var(--hp-morado) 50%, var(--hp-negro));
 }
 /* Ramas doradas que se dibujan al aparecer el escenario */
 .arbol {
@@ -1177,7 +1170,7 @@
   height: 100%;
   translate: -50% 0;
   fill: none;
-  stroke: var(--noche-oro);
+  stroke: var(--hp-oro);
   stroke-linecap: round;
   opacity: 0.32;
 }
@@ -1226,11 +1219,11 @@
   aspect-ratio: 3 / 4;
   margin: 0 auto;
   overflow: hidden;
-  border: 3px solid var(--noche-oro);
+  border: 3px solid var(--hp-oro);
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 35%, #4a3a55, var(--noche-morado));
+  background: radial-gradient(circle at 50% 35%, #4a3a55, var(--hp-morado));
   box-shadow:
-    0 0 0 5px var(--noche-negro),
+    0 0 0 5px var(--hp-negro),
     0 0 0 6px rgba(215, 183, 122, 0.55),
     0 12px 22px rgba(0, 0, 0, 0.6);
 }
@@ -1256,14 +1249,14 @@
 /* ===== GALERÍA: retratos en movimiento con marco dorado ===== */
 .section-slider {
   padding: 24px 24px 64px;
-  background: var(--noche-negro);
+  background: var(--hp-negro);
 }
 .slider-photo {
   overflow: hidden;
-  border: 2px solid var(--noche-oro);
+  border: 2px solid var(--hp-oro);
   border-radius: 6px;
   box-shadow:
-    0 0 0 6px var(--noche-negro),
+    0 0 0 6px var(--hp-negro),
     0 0 0 7px rgba(215, 183, 122, 0.5),
     0 16px 30px rgba(0, 0, 0, 0.6);
   transition: height 0.5s;
@@ -1283,7 +1276,7 @@
 .escena-mapa {
   background:
     radial-gradient(ellipse at 50% 65%, rgba(74, 23, 39, 0.45), transparent 65%),
-    var(--noche-negro);
+    var(--hp-negro);
 }
 .mapa {
   position: relative;
@@ -1296,7 +1289,7 @@
   background:
     radial-gradient(ellipse at 25% 20%, rgba(214, 164, 94, 0.3), transparent 45%),
     radial-gradient(ellipse at 75% 80%, rgba(205, 150, 80, 0.28), transparent 50%),
-    var(--noche-pergamino);
+    var(--hp-pergamino);
   box-shadow: inset 0 0 34px rgba(110, 60, 15, 0.45);
 }
 /* Las dos hojas tapan el formulario; al abrir giran hacia los lados */
@@ -1375,7 +1368,7 @@
 }
 .rsvp-form input:focus-visible,
 .rsvp-form textarea:focus-visible {
-  outline: 2px solid var(--noche-borgona);
+  outline: 2px solid var(--hp-borgona);
   outline-offset: 1px;
 }
 .rsvp-asistencia {
@@ -1396,12 +1389,12 @@
 .rsvp-asistencia input {
   width: 18px;
   height: 18px;
-  accent-color: var(--noche-borgona);
+  accent-color: var(--hp-borgona);
 }
 .rsvp-form .boton-oro {
   align-self: center;
-  border-color: var(--noche-borgona);
-  background: var(--noche-borgona);
+  border-color: var(--hp-borgona);
+  background: var(--hp-borgona);
 }
 .rsvp-nota {
   font-size: 0.9rem;
@@ -1426,10 +1419,10 @@
   place-items: center;
   width: 52px;
   height: 52px;
-  border: 1px solid var(--noche-oro);
+  border: 1px solid var(--hp-oro);
   border-radius: 50%;
   background: rgba(16, 13, 24, 0.85);
-  color: var(--noche-oro);
+  color: var(--hp-oro);
   cursor: pointer;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
 }
@@ -1458,25 +1451,27 @@
   border-radius: 6px;
   font-family: var(--font-carta);
   font-size: 1.05rem;
-  color: var(--noche-pergamino);
+  color: var(--hp-pergamino);
   text-decoration: none;
 }
 .menu-lista a:hover,
 .menu-lista a:focus-visible {
   outline: none;
   background: rgba(215, 183, 122, 0.15);
-  color: var(--noche-oro);
+  color: var(--hp-oro);
 }
 
 /* ===== FOOTER ===== */
-/* Pie de Mirai: el resto del estilo está en pie-mirai.css */
-.pie-mirai {
-  padding-bottom: 96px;
+footer {
+  padding: 28px 20px 96px;
   border-top: 1px solid rgba(215, 183, 122, 0.25);
-  background: var(--noche-negro);
-  color: rgba(232, 213, 169, 0.75);
-  --pie-titulo: var(--font-carta);
-  --pie-acento: var(--noche-oro);
+  background: var(--hp-negro);
+  font-size: 0.85rem;
+  text-align: center;
+  color: rgba(232, 213, 169, 0.7);
+}
+footer a {
+  color: var(--hp-oro);
 }
 
 @keyframes emerger {
@@ -1576,12 +1571,7 @@
   }
 }
 
-@keyframes titilar {
-  to {
-    opacity: 0.25;
-  }
-}
-
+/* ===== AGREGADO PARA EL SISTEMA DE MIRAI: calendario, pase y pie ===== */
 /* ===== CALENDARIO ===== */
 .calendario {
   max-width: 340px;
@@ -1596,7 +1586,6 @@
 .calendario-mes {
   font-family: var(--font-title);
   font-size: 1.35rem;
-  text-transform: capitalize;
 }
 .calendario-semana,
 .calendario-dias {
@@ -1643,7 +1632,7 @@
   max-width: 330px;
   margin: 0 auto;
   padding: 26px 22px;
-  border: 1px solid var(--noche-oro);
+  border: 1px solid var(--hp-oro);
   outline: 1px solid rgba(215, 183, 122, 0.35);
   outline-offset: 5px;
   border-radius: 6px;
@@ -1678,4 +1667,17 @@
 .pase-lugares {
   font-family: var(--font-carta);
   font-size: 1.1rem;
+}
+
+/* Pie de Mirai: el resto del estilo está en pie-mirai.css */
+.pie-mirai {
+  padding-bottom: 96px;
+  border-top: 1px solid rgba(215, 183, 122, 0.25);
+  background: var(--hp-negro);
+  color: rgba(232, 213, 169, 0.75);
+  --pie-titulo: var(--font-carta);
+  --pie-acento: var(--hp-oro);
+}
+.calendario-mes::first-letter {
+  text-transform: uppercase;
 }

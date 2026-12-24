@@ -1,35 +1,34 @@
 {
-  "_instrucciones": "Aquí se cambian TODOS los textos, fotos, links y datos de la invitación. Para ocultar una sección pon su clave en false (ejemplo: \"musica\": false). Los textos aceptan <br> para saltos de línea. La fecha de evento.inicio (AAAA-MM-DDTHH:MM) la usan la cuenta regresiva y el calendario. El pase de boletos solo aparece cuando el link trae ?id=CODIGO.",
+  "_instrucciones": "Aquí se cambian TODOS los textos, fotos, links y datos de la invitación. Para ocultar una sección pon su clave en false (ejemplo: \"musica\": false). Los textos aceptan <br> para saltos de línea. La fecha de evento.inicio la usa la cuenta regresiva.",
   "pagina": {
-    "titulo": "Mis XV · Valeria · Noche de hechizos"
+    "titulo": "Modelo Harry Potter"
   },
   "evento": {
-    "inicio": "2027-11-13T19:00",
-    "duracionHoras": 7
+    "inicio": "2027-01-01T16:00",
+    "duracionHoras": 6
   },
   "sobre": {
     "instruccion": "Rompe el sello para leer tu carta",
     "botonAria": "Abrir la carta"
   },
   "carta": {
-    "escudo": "./assets/img/escudo.svg",
-    "escudoAlt": "Escudo de la Academia XV",
-    "direccion": "Para ti, que llegaste hasta este sobre",
-    "saludo": "Querido invitado:",
+    "escudo": "./assets/recursos/escudo.png",
+    "escudoAlt": "Escudo de Hogwarts",
+    "direccion": "A quien recibe esta lechuza",
+    "saludo": "Estimado invitado:",
     "parrafos": [
-      "Esta carta viajó de noche, entre velas y estrellas, para darte una noticia: cumplo quince años y quiero que estés conmigo.",
-      "Habrá música, baile y un poco de magia. Lo único que falta para que todo salga como lo soñé eres tú."
+      "Nos complace informarle que ha sido seleccionado para asistir a los XV años de Nombre: una noche llena de magia."
     ],
-    "despedida": "Con todo mi cariño,",
-    "firma": "Valeria",
+    "despedida": "Con cariño,",
+    "firma": "Nombre",
     "cargo": "La festejada",
     "boton": "Da clic para ver los detalles de la invitación"
   },
   "portada": {
-    "foto": "./assets/img/salon.webp",
-    "fotoAlt": "Gran salón iluminado con lámparas",
+    "foto": "./assets/recursos/comedor.jpg",
+    "fotoAlt": "Foto principal",
     "evento": "Mis XV",
-    "nombre": "Valeria"
+    "nombre": "Nombre Quinceañera"
   },
   "musica": {
     "titulo": "Un hechizo para escuchar",
@@ -37,12 +36,12 @@
     "archivo": "./assets/music/cancion.mp3",
     "cancion": "Noche de hechizos",
     "artista": "Melodía original de Mirai",
-    "ayuda": "Toca la esfera para escuchar",
+    "ayuda": "Toca la snitch para reproducir",
     "botonAria": "Reproducir o pausar la canción"
   },
   "dedicatoria": {
-    "texto": "Hace quince años llegaste a llenar la casa de risas y de preguntas. Hoy te vemos crecer y no nos alcanzan las palabras: gracias por dejarnos acompañarte. Esta noche es tuya.",
-    "firma": "— Tus papás, Lucía y Fernando"
+    "texto": "Mensaje de los papás o anfitriones para los invitados.",
+    "firma": "— Firma"
   },
   "regalos": {
     "titulo": "La bóveda de los deseos",
@@ -79,9 +78,9 @@
     }
   },
   "ubicaciones": {
-    "titulo": "Tu boleto para una noche inolvidable",
-    "anden": "Andén XV · Salida nocturna",
-    "fecha": "Sáb 13 · Nov · 2027",
+    "titulo": "Tu próximo destino: una noche inolvidable",
+    "anden": "Andén 15 ¾",
+    "fecha": "Sáb 01 · Ene · 2027",
     "etiquetas": {
       "fecha": "Fecha",
       "hora": "Hora",
@@ -89,19 +88,19 @@
     },
     "lugares": [
       {
-        "titulo": "Misa",
-        "salon": "Parroquia de San José",
-        "direccion": "Calle Hidalgo 120, Centro",
-        "hora": "19:00 hrs",
-        "mapa": "https://maps.google.com/?q=Parroquia+de+San+Jose",
+        "titulo": "Ceremonia",
+        "salon": "Nombre del lugar",
+        "direccion": "Dirección del lugar",
+        "hora": "16:00 hrs",
+        "mapa": "",
         "boton": "Ver ubicación"
       },
       {
         "titulo": "Recepción",
-        "salon": "Salón Los Arcos",
-        "direccion": "Av. de las Rosas 455",
-        "hora": "21:00 hrs",
-        "mapa": "https://maps.google.com/?q=Salon+Los+Arcos",
+        "salon": "Nombre del salón",
+        "direccion": "Dirección del salón",
+        "hora": "18:00 hrs",
+        "mapa": "",
         "boton": "Ver ubicación"
       }
     ]
@@ -115,7 +114,7 @@
   },
   "vestimenta": {
     "titulo": "Código de vestimenta",
-    "texto": "Formal. Si te animas, un detalle dorado o vino; el turquesa es solo para la festejada."
+    "texto": "Código de vestimenta y colores reservados."
   },
   "familia": {
     "titulo": "Las personas que han sido parte de mi historia",
@@ -124,11 +123,11 @@
         "titulo": "Mis papás",
         "personas": [
           {
-            "nombre": "Lucía Herrera",
+            "nombre": "Nombre mamá",
             "foto": ""
           },
           {
-            "nombre": "Fernando Ríos",
+            "nombre": "Nombre papá",
             "foto": ""
           }
         ]
@@ -137,11 +136,7 @@
         "titulo": "Mis padrinos",
         "personas": [
           {
-            "nombre": "Andrea Ríos",
-            "foto": ""
-          },
-          {
-            "nombre": "Jorge Salinas",
+            "nombre": "Nombre padrino/madrina",
             "foto": ""
           }
         ]
@@ -152,15 +147,15 @@
     "fotos": [
       {
         "foto": "./assets/img/xv-1.webp",
-        "alt": "Valeria con su vestido de XV"
+        "alt": "Foto 1"
       },
       {
         "foto": "./assets/img/xv-2.webp",
-        "alt": "Valeria con su vestido de XV"
+        "alt": "Foto 2"
       },
       {
         "foto": "./assets/img/xv-3.webp",
-        "alt": "Valeria con su vestido de XV"
+        "alt": "Foto 3"
       }
     ]
   },
@@ -168,7 +163,7 @@
     "titulo": "¿Nos acompañas en esta aventura?",
     "frase": "Despliega el mapa y déjanos saber si vendrás.",
     "botonMapa": "Desplegar el mapa",
-    "whatsapp": "525500000000",
+    "whatsapp": "",
     "campoNombre": "Nombre del invitado",
     "campoAsistencia": "¿Asistirás?",
     "si": "Sí, ahí estaré",
@@ -178,7 +173,7 @@
     "boton": "Confirmar asistencia",
     "nota": "Se abrirá WhatsApp con tu respuesta lista para enviar.",
     "mensajeWhatsapp": {
-      "saludo": "¡Hola! Esta es mi respuesta a la invitación de los XV años de Valeria.",
+      "saludo": "¡Hola! Esta es mi respuesta a la invitación de los XV años.",
       "nombre": "Nombre",
       "asistencia": "Asistencia",
       "asistentes": "Acompañantes",
@@ -188,10 +183,10 @@
   "menu": {
     "aria": "Escenarios de la invitación",
     "boton": "Abrir el menú de escenarios",
-    "inicio": "Gran salón",
-    "musica": "Cielo nocturno",
+    "inicio": "Gran Comedor",
+    "musica": "Campo de Quidditch",
     "regalos": "Bóveda de regalos",
-    "viaje": "Tren y ubicación",
+    "viaje": "Expreso y ubicación",
     "familia": "Árbol familiar",
     "confirmar": "Confirmar asistencia"
   },
@@ -199,7 +194,7 @@
     "texto": "Invitación diseñada por",
     "marca": "Mirai Contenido Digital",
     "frase": "El futuro conecta.",
-    "whatsapp": "https://wa.me/525582932796?text=%C2%A1Hola%2C%20Mirai!%20Vi%20una%20invitaci%C3%B3n%20del%20modelo%20Hechizo%20y%20me%20gustar%C3%ADa%20una%20as%C3%AD.",
+    "whatsapp": "https://wa.me/525582932796?text=%C2%A1Hola%2C%20Mirai!%20Vi%20una%20invitaci%C3%B3n%20del%20modelo%20Harry%20Potter%20y%20me%20gustar%C3%ADa%20una%20as%C3%AD.",
     "whatsappTexto": "Quiero una invitación así",
     "instagram": "https://www.instagram.com/mirai.cdigital/",
     "facebook": "https://www.facebook.com/profile.php?id=61568997140138",
@@ -217,16 +212,16 @@
       "V",
       "S"
     ],
-    "nota": "Marca este día en tu calendario: el sello rojo es nuestra noche.",
+    "nota": "Agrégalo a tu calendario para que nada te tome por sorpresa.",
     "google": "Google Calendar",
     "ics": "Apple / Outlook",
-    "detalles": "Misa a las 7:00 PM y recepción a las 9:00 PM. ¡Te espero!",
-    "lugar": "Salón Los Arcos, Av. de las Rosas 455",
-    "evento": "XV años de Valeria"
+    "evento": "XV años",
+    "detalles": "Te esperamos para celebrar.",
+    "lugar": "Nombre del salón"
   },
   "boletos": {
     "evento": "DEMO",
-    "titulo": "Pase a la noche de hechizos",
+    "titulo": "Pase para la noche mágica",
     "reservado": "Reservado para"
   }
 }

@@ -1,5 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Great+Vibes&family=Cormorant+Garamond:wght@400;600&family=Pinyon+Script&family=IM+Fell+English:ital@0;1&display=swap");
-/* Paleta Hechizo: vino, dorado y pergamino. Edita aquí colores y tipografías */
+@import url("https://fonts.cdnfonts.com/css/harry-potter");
+/* Paleta Harry Potter: vino Gryffindor, dorado y pergamino. Edita aquí colores y tipografías */
 :root {
   --color-primary: #740001;
   --color-secondary: #2a1a12;
@@ -7,11 +8,11 @@
   --color-bg: #f3e7c9;
   --color-card: #fbf3df;
   --color-text: #2a1a12;
-  /* Títulos en Cinzel Decorative (Google Fonts, licencia libre) */
-  --font-title: "Cinzel Decorative", serif;
+  /* Títulos con la tipografía de Harry Potter (cdnfonts); Cinzel Decorative de respaldo */
+  --font-title: "Harry Potter", "Cinzel Decorative", serif;
   --font-text: "Cormorant Garamond", serif;
   --font-script: "Pinyon Script", cursive;
-  --font-magia: var(--font-title);
+  --font-hp: var(--font-title);
   /* Nombre de la portada y subtítulos */
   --font-nombre: "Great Vibes", cursive;
   --font-carta: "IM Fell English", serif;
@@ -20,9 +21,9 @@
   --color-cera: #7a0d12;
   --color-noche: #120a14; /* fondo de la sección de música */
   /* Paleta de los escenarios después de la música */
-  --noche-negro: #100d18;
-  --noche-borgona: #4a1727;
-  --noche-oro: #d7b77a;
-  --noche-pergamino: #e8d5a9;
-  --noche-morado: #33283d;
+  --hp-negro: #100d18;
+  --hp-borgona: #4a1727;
+  --hp-oro: #d7b77a;
+  --hp-pergamino: #e8d5a9;
+  --hp-morado: #33283d;
 }
