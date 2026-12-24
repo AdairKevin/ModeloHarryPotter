@@ -219,3 +219,23 @@ document.querySelectorAll(".rsvp-form").forEach((form) => {
     enlace.click();
   });
 })();
+
+/* Acentos en los títulos con la tipografía del dueño (no trae á, é, í, ó, ú ni ñ):
+   se escribe la letra base y el acento se dibuja encima con CSS. Los lectores de pantalla leen el título original. */
+(function () {
+  const mapa = { á: "a´", é: "e´", í: "ı´", ó: "o´", ú: "u´", ñ: "n˜", Á: "A´", É: "E´", Í: "I´", Ó: "O´", Ú: "U´", Ñ: "N˜" };
+  const inicio = document.getElementById("seccionMusica");
+  if (!inicio) return;
+  const zona = [inicio, ...document.querySelectorAll("#seccionMusica ~ *")];
+  zona.forEach((raiz) =>
+    raiz.querySelectorAll("h2, h3, p, span, strong").forEach((el) => {
+      if (!/Harry Potter/.test(getComputedStyle(el).fontFamily) || !/[áéíóúñÁÉÍÓÚÑ]/.test(el.textContent)) return;
+      if (el.querySelector("*:not(br)")) return; // solo textos simples
+      el.setAttribute("aria-label", el.textContent.trim());
+      el.innerHTML = el.innerHTML.replace(/[áéíóúñÁÉÍÓÚÑ]/g, (c) => {
+        const [base, marca] = mapa[c];
+        return `<span class="acento${c === c.toUpperCase() ? " mayuscula" : ""}" data-acento="${marca}" aria-hidden="true">${base}</span>`;
+      });
+    })
+  );
+})();
