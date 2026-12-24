@@ -141,6 +141,43 @@
       }
     ]
   },
+  "sombrero": {
+    "titulo": "¿En qué mesa te toca?",
+    "texto": "El sombrero conoce a cada invitado. Deja que él decida.",
+    "boton": "Toca el sombrero",
+    "mesas": [
+      "¡Mesa del León! Eres de los que abren la pista de baile.",
+      "¡Mesa del Águila! Te sabes la letra de todas las canciones.",
+      "¡Mesa del Tejón! Siempre guardas pastel para alguien más.",
+      "¡Mesa de la Serpiente! Tienes el mejor plan para llegar primero a la mesa de dulces."
+    ]
+  },
+  "pocion": {
+    "titulo": "La poción de la noche",
+    "ingredientes": [
+      {
+        "cantidad": "Tres gotas",
+        "que": "de nervios antes del vals"
+      },
+      {
+        "cantidad": "Dos tazas",
+        "que": "de risas con los amigos"
+      },
+      {
+        "cantidad": "Una pizca",
+        "que": "de lágrimas de mamá"
+      },
+      {
+        "cantidad": "Un puñado",
+        "que": "de estrellas"
+      },
+      {
+        "cantidad": "Todo",
+        "que": "el cariño de los que vengan"
+      }
+    ],
+    "nota": "Remueve hasta el amanecer."
+  },
   "instagram": {
     "titulo": "Fotos que se mueven",
     "texto": "Comparte tus fotos de la noche con este hashtag.",

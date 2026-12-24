@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="./assets/css/layout.css" />
     <link rel="stylesheet" href="./assets/css/style.css" />
     <link rel="stylesheet" href="./assets/css/responsive.css" />
+    <link rel="stylesheet" href="./assets/css/tematica.css" />
     <link rel="stylesheet" href="./assets/css/pie-mirai.css" />
   </head>
 
@@ -336,6 +337,26 @@
         </section>
         {{/cronograma}}
 
+        <!-- SOMBRERO: exclusivo de este modelo. Al tocarlo elige la mesa del invitado -->
+        {{#sombrero}}
+        <section class="escena t-sombrero">
+          <h2 class="aparece">{{sombrero.titulo}}</h2>
+          <p class="aparece" style="--n: 1">{{sombrero.texto}}</p>
+          <div class="aparece" style="--n: 2">
+            <button class="t-tocar t-gorro" id="tGorro" type="button" aria-label="{{sombrero.boton}}">
+              <svg viewBox="0 0 170 150" aria-hidden="true">
+                <path d="M42 112C54 84 56 50 92 20c12-10 30-8 36 4-14-2-20 6-16 18 9 24 6 46 12 70z" fill="#5b3b22" />
+                <path d="M112 42c9 24 6 46 12 70H98c4-24 0-44 14-70z" fill="#432a17" />
+                <path d="M8 124c24-20 128-22 154-2-30 24-126 24-154 2z" fill="#6b472a" />
+                <path d="M42 112c26 8 56 8 82 0l1 9c-28 9-58 9-85 0z" fill="#2c1a0d" />
+                <g class="t-cara" fill="none" stroke="#1f1108" stroke-width="5" stroke-linecap="round"><path d="M62 70l14 5M98 74l12-6" /><path class="t-boca" d="M62 92c12 9 32 9 46-1" /></g>
+              </svg>
+            </button>
+          </div>
+          <p class="t-voz t-veredicto" id="tVeredicto" aria-live="polite">{{sombrero.boton}}</p>
+        </section>
+        {{/sombrero}}
+
         <!-- INSTAGRAM: el hashtag de la noche -->
         {{#instagram}}
         <section class="escena escena-insta">
@@ -348,6 +369,26 @@
 
         <!-- 9. PADRES Y PADRINOS · ÁRBOL FAMILIAR: retratos en marcos dorados sobre un árbol que se dibuja.
              Sin foto se muestra una silueta; las fotos van en familia.grupos[].personas[].foto -->
+        <!-- POCIÓN DE LA NOCHE: exclusiva de este modelo -->
+        {{#pocion}}
+        <section class="escena t-pocion">
+          <h2 class="aparece">{{pocion.titulo}}</h2>
+          <div class="t-caldero t-dibujo" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+            <svg viewBox="0 0 160 120">
+              <path d="M22 34h116c10 40-6 78-58 78S12 74 22 34z" fill="#1c1722" stroke="#d7b77a" stroke-width="2" />
+              <ellipse cx="80" cy="34" rx="64" ry="12" fill="#2b2333" stroke="#d7b77a" stroke-width="2" />
+              <ellipse class="t-liquido" cx="80" cy="35" rx="54" ry="8" fill="#8fd18a" />
+              <path d="M40 106l-8 12M120 106l8 12" stroke="#d7b77a" stroke-width="5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <ol class="t-lista t-receta">
+            {{#pocion.ingredientes}}<li><b>{{cantidad}}</b> {{que}}</li>{{/pocion.ingredientes}}
+          </ol>
+          <p class="t-nota">{{pocion.nota}}</p>
+        </section>
+        {{/pocion}}
+
         {{#familia}}
         <section class="escena escena-arbol" id="familia">
           <svg class="arbol" viewBox="0 0 300 420" preserveAspectRatio="none" aria-hidden="true">
@@ -495,6 +536,7 @@
       </main>
 
       <script src="./assets/js/main.js"></script>
+      <script src="./assets/js/tematica.js"></script>
       {{#boletos}}<script src="./assets/js/boletos.js"></script>{{/boletos}}
     </template>
 
