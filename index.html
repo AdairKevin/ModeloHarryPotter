@@ -1,13 +1,14 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Invitación</title>
+    <title>{{pagina.titulo}}</title>
     <link rel="stylesheet" href="./assets/css/variables.css" />
     <link rel="stylesheet" href="./assets/css/layout.css" />
     <link rel="stylesheet" href="./assets/css/style.css" />
     <link rel="stylesheet" href="./assets/css/responsive.css" />
+    <link rel="stylesheet" href="./assets/css/pie-mirai.css" />
   </head>
 
   <body>
@@ -25,15 +26,23 @@
             <p class="sobre-carta-nombre">{{portada.nombre}}</p>
           </div>
           <div class="sobre-cuerpo">
-            <svg viewBox="0 0 100 75" preserveAspectRatio="none" aria-hidden="true">
+            <svg
+              viewBox="0 0 100 75"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
               <path d="M0 0 L50 37.5 L100 0 M0 75 L50 36 L100 75" />
             </svg>
           </div>
           <div class="sobre-solapa">
             <div class="solapa-papel"></div>
           </div>
-          <button class="wax-seal" id="openEnvelope" aria-label="{{sobre.botonAria}}">
-            <img src="./assets/img/sello.webp" alt="" />
+          <button
+            class="wax-seal"
+            id="openEnvelope"
+            aria-label="{{sobre.botonAria}}"
+          >
+            <img src="./assets/img/sello.webp" width="360" height="346" alt="" />
           </button>
         </div>
         <p class="envelope-hint">{{sobre.instruccion}}</p>
@@ -42,7 +51,12 @@
       <!-- Filtro que rasga las orillas del pergamino de la carta -->
       <svg class="filtros" aria-hidden="true">
         <filter id="papel-roto">
-          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" seed="7" />
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.04"
+            numOctaves="4"
+            seed="7"
+          />
           <feDisplacementMap in="SourceGraphic" scale="16" />
         </filter>
       </svg>
@@ -52,10 +66,16 @@
         <section class="section-carta" id="carta">
           <div class="carta-papel" aria-hidden="true"></div>
           <div class="carta-texto">
-            <img class="carta-escudo tinta" src="{{carta.escudo}}" alt="{{carta.escudoAlt}}" />
+            <img
+              class="carta-escudo tinta"
+              src="{{carta.escudo}}"
+              alt="{{carta.escudoAlt}}"
+            />
             <p class="carta-direccion tinta">{{carta.direccion}}</p>
             <p class="tinta">{{carta.saludo}}</p>
-            {{#carta.parrafos}}<p class="tinta">{{.}}</p>{{/carta.parrafos}}
+            {{#carta.parrafos}}
+            <p class="tinta">{{.}}</p>
+            {{/carta.parrafos}}
             <p class="tinta">{{carta.despedida}}</p>
             <p class="carta-firma tinta">{{carta.firma}}</p>
             <p class="carta-cargo tinta">{{carta.cargo}}</p>
@@ -68,61 +88,210 @@
 
         <!-- 2. HOME -->
         <section class="section-home" id="invitacion">
-          <img class="home-img" src="{{portada.foto}}" alt="{{portada.fotoAlt}}" />
-          <div class="home-title">
-            <p class="home-evento">{{portada.evento}}</p>
-            <h1>{{portada.nombre}}</h1>
+          <!-- Velas que caen despacio y se desvanecen antes de la música: --x posición, --s tamaño (profundidad), --t duración de la caída, --d desfase -->
+          <div class="velas" aria-hidden="true">
+            <span class="vela" style="--x: 6%; --s: 0.9; --t: 11s; --d: -0s"></span>
+            <span class="vela" style="--x: 17%; --s: 0.6; --t: 15s; --d: -6s"></span>
+            <span class="vela" style="--x: 27%; --s: 0.7; --t: 13s; --d: -9s"></span>
+            <span class="vela" style="--x: 70%; --s: 0.75; --t: 12s; --d: -3s"></span>
+            <span class="vela" style="--x: 82%; --s: 1; --t: 10s; --d: -7s"></span>
+            <span class="vela" style="--x: 92%; --s: 0.6; --t: 16s; --d: -11s"></span>
+            <span class="vela" style="--x: 10%; --s: 0.75; --t: 14s; --d: -4s"></span>
+            <span class="vela" style="--x: 88%; --s: 0.65; --t: 13s; --d: -1s"></span>
           </div>
+          <div class="home-titulos">
+            <p class="home-evento">{{portada.evento}}</p>
+            <h1 class="home-nombre">{{portada.nombre}}</h1>
+          </div>
+          <img
+            class="home-img"
+            src="{{portada.foto}}"
+            alt="{{portada.fotoAlt}}"
+          />
         </section>
 
         <!-- 3. MÚSICA -->
         {{#musica}}
-        <section class="section-music">
-          <div class="music-card">
-            <div class="song-title">{{musica.cancion}}</div>
-            <div class="artist-name">{{musica.artista}}</div>
-            <button class="play-button" id="playPauseBtn" aria-label="{{musica.botonAria}}">▶</button>
-            <div class="progress-container">
-              <div class="progress" id="progressBar"></div>
-            </div>
-            <audio id="music" loop src="{{musica.archivo}}"></audio>
+        <!-- "Un hechizo para escuchar": la esfera es el botón; la canción solo suena al tocarla.
+             La canción, el artista y el archivo MP3 se cambian en "musica" de contenido.json -->
+        <section class="section-music" id="seccionMusica">
+          <h2>{{musica.titulo}}</h2>
+          <p class="musica-intro">{{musica.intro}}</p>
+
+          <button class="esfera" id="playPauseBtn" aria-label="{{musica.botonAria}}" aria-pressed="false">
+            <!-- Globo de ayuda: se oculta para siempre después de la primera reproducción -->
+            <span class="esfera-tip" aria-hidden="true">{{musica.ayuda}}</span>
+            <svg class="esfera-svg" viewBox="0 0 240 124" aria-hidden="true">
+              <defs>
+                <radialGradient id="esfera-oro" cx="38%" cy="32%" r="72%">
+                  <stop offset="0" stop-color="#fff6c8" />
+                  <stop offset=".35" stop-color="#f2cd5c" />
+                  <stop offset=".75" stop-color="#b8861f" />
+                  <stop offset="1" stop-color="#6e4a0c" />
+                </radialGradient>
+                <linearGradient id="esfera-pluma" x1="1" x2="0">
+                  <stop offset="0" stop-color="#fffaf0" stop-opacity=".95" />
+                  <stop offset="1" stop-color="#f3e2b0" stop-opacity=".45" />
+                </linearGradient>
+              </defs>
+              <g class="anillo" fill="none" stroke="url(#esfera-pluma)" stroke-width="2.4">
+                <ellipse cx="120" cy="62" rx="58" ry="16" transform="rotate(-18 120 62)" />
+                <ellipse cx="120" cy="62" rx="58" ry="16" transform="rotate(24 120 62)" opacity=".7" />
+              </g>
+              <g class="chispas" fill="#fff3c4"><circle cx="64" cy="40" r="2" /><circle cx="178" cy="88" r="1.6" /><circle cx="170" cy="30" r="1.2" /><circle cx="70" cy="92" r="1.3" /></g>
+              <circle cx="120" cy="62" r="22" fill="url(#esfera-oro)" />
+              <g class="grabado" fill="none" stroke="#7a520f" stroke-width="1" opacity=".55">
+                <path d="M98 62 Q120 52 142 62" />
+                <path d="M120 40 Q109 62 120 84" />
+                <path d="M120 40 Q131 62 120 84" />
+              </g>
+              <ellipse cx="112" cy="53" rx="7" ry="4" fill="#fffbe6" opacity=".7" />
+            </svg>
+          </button>
+          <p class="musica-cancion">
+            <svg class="nota" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18a3 3 0 1 1-2-2.83V5l12-2v11a3 3 0 1 1-2-2.83V6.3l-8 1.33z" /></svg>
+            <span><b>{{musica.cancion}}</b> · {{musica.artista}}</span>
+          </p>
+          <div class="progress-container">
+            <div class="progress" id="progressBar"></div>
           </div>
+          <audio id="music" loop preload="none" src="{{musica.archivo}}"></audio>
         </section>
         {{/musica}}
 
-        <!-- 4. PALABRAS / DEDICATORIA -->
+        <!-- =================== ESCENARIOS DESPUÉS DE LA MÚSICA ===================
+             Cada sección es un escenario. Cuando entra en pantalla, main.js le agrega "en-vista"
+             y sus elementos con clase "aparece" se revelan como tinta (con --n se escalonan).
+             Todos los textos y datos están en contenido.json. -->
+
+        <!-- 4. DEDICATORIA: pergamino que lleva de la noche del cielo nocturno a los escenarios -->
         {{#dedicatoria}}
-        <section class="section-palabras">
-          <p>{{dedicatoria.texto}}</p>
-          <small>{{dedicatoria.firma}}</small>
+        <section class="section-palabras escena">
+          <span class="ornamento aparece" aria-hidden="true"></span>
+          <p class="aparece" style="--n: 1">{{dedicatoria.texto}}</p>
+          <small class="aparece" style="--n: 2">{{dedicatoria.firma}}</small>
         </section>
         {{/dedicatoria}}
 
-        <!-- 5. INFO FORMAL -->
-        {{#invitacion}}
-        <section class="section-info">
-          <h2>{{invitacion.titulo}}</h2>
-          {{#invitacion.familia}}
-          <div class="info-content">
-            <b>{{titulo}}</b>
-            <ul>
-              {{#nombres}}<li>{{.}}</li>{{/nombres}}
-            </ul>
+        <!-- 5. REGALOS · LA BÓVEDA: la bóveda se abre al tocarla. Efectivo y mesa solo aparecen
+             si en contenido.json tienen "mostrar": true y sus datos llenos (no se inventan cuentas) -->
+        {{#regalos}}
+        <section class="escena escena-tesoreria" id="tesoreria">
+          <h2 class="aparece">{{regalos.titulo}}</h2>
+          <p class="escena-intro aparece" style="--n: 1">{{regalos.texto}}</p>
+          <div class="boveda aparece" style="--n: 2">
+            <div class="boveda-interior" aria-hidden="true"></div>
+            <button class="boveda-puerta" id="bovedaPuerta" aria-expanded="false" aria-controls="bovedaInfo" aria-label="{{regalos.boton}}">
+              <svg viewBox="0 0 200 200" aria-hidden="true">
+                <defs>
+                  <radialGradient id="boveda-oro" cx="40%" cy="35%" r="75%">
+                    <stop offset="0" stop-color="#fff1b8" />
+                    <stop offset=".35" stop-color="#e3b64a" />
+                    <stop offset=".8" stop-color="#8a6318" />
+                    <stop offset="1" stop-color="#4a3308" />
+                  </radialGradient>
+                </defs>
+                <circle cx="100" cy="100" r="96" fill="url(#boveda-oro)" stroke="#3a2806" stroke-width="3" />
+                <circle cx="100" cy="100" r="78" fill="none" stroke="#5e430c" stroke-width="2" opacity=".7" />
+                <circle cx="100" cy="100" r="72" fill="none" stroke="#fff1b8" stroke-width="1" opacity=".35" />
+                <g fill="#5e430c"><circle cx="186.0" cy="100.0" r="4" /><circle cx="174.5" cy="143.0" r="4" /><circle cx="143.0" cy="174.5" r="4" /><circle cx="100.0" cy="186.0" r="4" /><circle cx="57.0" cy="174.5" r="4" /><circle cx="25.5" cy="143.0" r="4" /><circle cx="14.0" cy="100.0" r="4" /><circle cx="25.5" cy="57.0" r="4" /><circle cx="57.0" cy="25.5" r="4" /><circle cx="100.0" cy="14.0" r="4" /><circle cx="143.0" cy="25.5" r="4" /><circle cx="174.5" cy="57.0" r="4" /></g>
+                <g class="rueda" stroke="#3a2806" stroke-width="4" fill="#c99a2e">
+                  <circle cx="100" cy="100" r="34" fill="none" stroke-width="5" />
+                  <line x1="100" y1="100" x2="134.0" y2="100.0" /><circle cx="142.0" cy="100.0" r="5" class="perilla" /><line x1="100" y1="100" x2="117.0" y2="129.4" /><circle cx="121.0" cy="136.4" r="5" class="perilla" /><line x1="100" y1="100" x2="83.0" y2="129.4" /><circle cx="79.0" cy="136.4" r="5" class="perilla" /><line x1="100" y1="100" x2="66.0" y2="100.0" /><circle cx="58.0" cy="100.0" r="5" class="perilla" /><line x1="100" y1="100" x2="83.0" y2="70.6" /><circle cx="79.0" cy="63.6" r="5" class="perilla" /><line x1="100" y1="100" x2="117.0" y2="70.6" /><circle cx="121.0" cy="63.6" r="5" class="perilla" />
+                  <circle cx="100" cy="100" r="10" fill="url(#boveda-oro)" />
+                </g>
+                <circle cx="100" cy="152" r="5" fill="#2a1c05" />
+                <rect x="98" y="152" width="4" height="10" fill="#2a1c05" />
+              </svg>
+            </button>
           </div>
-          {{/invitacion.familia}}
-          <div class="date-box">
-            <span>{{invitacion.fecha.dia}}</span>
-            <strong>{{invitacion.fecha.fecha}}</strong>
-            <span>{{invitacion.fecha.hora}}</span>
+          <p class="boveda-ayuda aparece" style="--n: 3">{{regalos.boton}}</p>
+          <div class="boveda-info" id="bovedaInfo" hidden>
+            {{#regalos.efectivo}}
+            <div class="tesoro">
+              <h3 class="subtitulo">{{titulo}}</h3>
+              {{#datos}}{{#valor}}<p><span>{{etiqueta}}</span> {{valor}}</p>{{/valor}}{{/datos}}
+            </div>
+            {{/regalos.efectivo}}
+            {{#regalos.mesa}}
+            <div class="tesoro">
+              <h3 class="subtitulo">{{titulo}}</h3>
+              {{#texto}}<p>{{texto}}</p>{{/texto}}
+              {{#link}}<a class="boton-oro" href="{{link}}" target="_blank" rel="noopener">{{boton}}</a>{{/link}}
+            </div>
+            {{/regalos.mesa}}
           </div>
         </section>
-        {{/invitacion}}
+        {{/regalos}}
 
-        <!-- 6. CUENTA REGRESIVA (la fecha sale de evento.inicio) -->
+        <!-- 6. UBICACIÓN · EL EXPRESO: estación nocturna, tren verde con vapor y un boleto por lugar -->
+        {{#ubicaciones}}
+        <section class="escena escena-expreso" id="expreso">
+          <h2 class="aparece">{{ubicaciones.titulo}}</h2>
+          <div class="estacion">
+            <p class="anden aparece" style="--n: 1">{{ubicaciones.anden}}</p>
+            <div class="tren-caja">
+              <svg class="tren" viewBox="0 0 320 140" aria-hidden="true">
+                <g class="tren-cuerpo">
+                  <rect x="10" y="50" width="112" height="62" rx="6" fill="#1d4636" />
+                  <rect x="22" y="60" width="22" height="18" rx="2" fill="#f5d98a" opacity=".85" />
+                  <rect x="54" y="60" width="22" height="18" rx="2" fill="#f5d98a" opacity=".85" />
+                  <rect x="86" y="60" width="22" height="18" rx="2" fill="#f5d98a" opacity=".85" />
+                  <rect x="6" y="44" width="120" height="8" rx="3" fill="#0f2219" />
+                  <rect x="128" y="40" width="62" height="72" rx="4" fill="#225542" />
+                  <rect x="122" y="32" width="74" height="10" rx="3" fill="#0f2219" />
+                  <rect x="140" y="52" width="38" height="24" rx="2" fill="#f5d98a" />
+                  <rect x="186" y="62" width="102" height="46" rx="22" fill="#28634d" />
+                  <rect x="212" y="62" width="4" height="46" fill="#d7b77a" />
+                  <rect x="250" y="62" width="4" height="46" fill="#d7b77a" />
+                  <rect x="262" y="36" width="16" height="28" fill="#1e1010" />
+                  <rect x="258" y="30" width="24" height="8" rx="2" fill="#1e1010" />
+                  <circle cx="288" cy="85" r="6" fill="#f5d98a" />
+                  <path d="M288 104 L310 124 L288 124 Z" fill="#0f2219" />
+                  <rect x="10" y="100" width="280" height="3" fill="#d7b77a" />
+                </g>
+                <g fill="#1c1414" stroke="#d7b77a" stroke-width="2">
+                  <circle cx="38" cy="116" r="11" />
+                  <circle cx="92" cy="116" r="11" />
+                  <circle cx="160" cy="114" r="14" />
+                  <circle cx="212" cy="113" r="15" />
+                  <circle cx="260" cy="113" r="15" />
+                </g>
+                <line x1="160" y1="114" x2="260" y2="113" stroke="#d7b77a" stroke-width="3" />
+                <line x1="0" y1="129" x2="320" y2="129" stroke="#6b5a45" stroke-width="3" />
+                <line x1="0" y1="135" x2="320" y2="135" stroke="#3d3228" stroke-width="2" stroke-dasharray="6 8" />
+              </svg>
+              <span class="vapor" aria-hidden="true"></span>
+              <span class="vapor" aria-hidden="true"></span>
+              <span class="vapor" aria-hidden="true"></span>
+            </div>
+          </div>
+          {{#ubicaciones.lugares}}
+          <article class="boleto" style="--n: {{@posicion}}">
+            <div class="boleto-cuerpo">
+              <p class="boleto-tipo">{{titulo}}</p>
+              <h3 class="boleto-salon">{{salon}}</h3>
+              <p class="boleto-direccion">{{direccion}}</p>
+              <dl class="boleto-datos">
+                <div><dt>{{ubicaciones.etiquetas.fecha}}</dt><dd>{{ubicaciones.fecha}}</dd></div>
+                <div><dt>{{ubicaciones.etiquetas.hora}}</dt><dd>{{hora}}</dd></div>
+              </dl>
+              {{#mapa}}<a class="boton-oro boleto-btn" href="{{mapa}}" target="_blank" rel="noopener">{{boton}}</a>{{/mapa}}
+            </div>
+            <div class="boleto-talon">
+              <span>{{ubicaciones.etiquetas.admite}}</span>
+              <b>XV</b>
+            </div>
+          </article>
+          {{/ubicaciones.lugares}}
+        </section>
+        {{/ubicaciones}}
+
+        <!-- 7. CUENTA REGRESIVA: tablero de salidas de la estación (la fecha sale de evento.inicio) -->
         {{#cuentaRegresiva}}
-        <section class="section-timer">
-          <h2>{{cuentaRegresiva.titulo}}</h2>
-          <ul class="date-time">
+        <section class="escena escena-reloj">
+          <h2 class="aparece">{{cuentaRegresiva.titulo}}</h2>
+          <ul class="tablero aparece" style="--n: 1">
             <li><div class="time_number" id="dias">0</div><div class="time_txt">{{cuentaRegresiva.dias}}</div></li>
             <li><div class="time_number" id="horas">0</div><div class="time_txt">{{cuentaRegresiva.horas}}</div></li>
             <li><div class="time_number" id="minutos">0</div><div class="time_txt">{{cuentaRegresiva.minutos}}</div></li>
@@ -131,71 +300,181 @@
         </section>
         {{/cuentaRegresiva}}
 
-        <!-- 7. UBICACIONES -->
-        {{#ubicaciones}}
-        <section class="section-place">
-          {{#ubicaciones.lugares}}
-          <div class="place-card">
-            <h2>{{titulo}}</h2>
-            <p><b>{{hora}}</b> {{lugar}}</p>
-            <a class="place-btn" href="{{mapa}}" target="_blank">{{boton}}</a>
+        <!-- 7b. CALENDARIO: el mes y el día salen de evento.inicio; botones para Google Calendar y Apple/Outlook -->
+        {{#calendario}}
+        <section class="escena escena-calendario">
+          <h2 class="aparece">{{calendario.titulo}}</h2>
+          <div class="calendario aparece" style="--n: 1">
+            <p class="calendario-mes" id="calendarioMes"></p>
+            <div class="calendario-semana">{{#calendario.diasSemana}}<span>{{.}}</span>{{/calendario.diasSemana}}</div>
+            <div class="calendario-dias" id="calendarioDias"></div>
           </div>
-          {{/ubicaciones.lugares}}
+          <p class="calendario-nota aparece" style="--n: 2">{{calendario.nota}}</p>
+          <div class="calendario-botones aparece" style="--n: 3">
+            <a class="boton-oro" id="calendarioBoton" href="#" target="_blank" rel="noopener">{{calendario.google}}</a>
+            <button class="boton-oro" id="descargarIcs" type="button">{{calendario.ics}}</button>
+          </div>
         </section>
-        {{/ubicaciones}}
+        {{/calendario}}
 
-        <!-- GALERÍA (después de la recepción) -->
+        <!-- 8. VESTIMENTA: nota en pergamino -->
+        {{#vestimenta}}
+        <section class="escena escena-vestimenta">
+          <h2 class="aparece">{{vestimenta.titulo}}</h2>
+          <p class="nota-pergamino aparece" style="--n: 1">{{vestimenta.texto}}</p>
+        </section>
+        {{/vestimenta}}
+
+        <!-- 9. PADRES Y PADRINOS · ÁRBOL FAMILIAR: retratos en marcos dorados sobre un árbol que se dibuja.
+             Sin foto se muestra una silueta; las fotos van en familia.grupos[].personas[].foto -->
+        {{#familia}}
+        <section class="escena escena-arbol" id="familia">
+          <svg class="arbol" viewBox="0 0 300 420" preserveAspectRatio="none" aria-hidden="true">
+            <path pathLength="1" stroke-width="9" d="M150 420 C147 360 153 320 150 260 C148 220 151 180 150 140" />
+            <path pathLength="1" stroke-width="4" d="M150 300 C120 280 80 270 40 240" />
+            <path pathLength="1" stroke-width="4" d="M150 300 C180 280 220 270 260 240" />
+            <path pathLength="1" stroke-width="4" d="M150 200 C120 180 90 160 60 120" />
+            <path pathLength="1" stroke-width="4" d="M150 200 C180 180 210 160 240 120" />
+            <path pathLength="1" stroke-width="3" d="M150 140 C140 100 130 70 110 30" />
+            <path pathLength="1" stroke-width="3" d="M150 140 C160 100 170 70 190 30" />
+            <path pathLength="1" stroke-width="2" d="M80 268 C70 250 60 240 50 215" />
+            <path pathLength="1" stroke-width="2" d="M220 268 C230 250 240 240 250 215" />
+            <path pathLength="1" stroke-width="2" d="M95 170 C80 160 70 150 55 150" />
+            <path pathLength="1" stroke-width="2" d="M205 170 C220 160 230 150 245 150" />
+            <path pathLength="1" stroke-width="3" d="M150 410 C130 414 110 417 85 420" />
+            <path pathLength="1" stroke-width="3" d="M150 410 C170 414 190 417 215 420" />
+          </svg>
+          <div class="hojas" aria-hidden="true"><span class="hoja" style="--x: 8%; --t: 13s; --d: -0s"></span><span class="hoja" style="--x: 22%; --t: 17s; --d: -5s"></span><span class="hoja" style="--x: 38%; --t: 15s; --d: -9s"></span><span class="hoja" style="--x: 55%; --t: 19s; --d: -2s"></span><span class="hoja" style="--x: 68%; --t: 14s; --d: -7s"></span><span class="hoja" style="--x: 82%; --t: 16s; --d: -11s"></span><span class="hoja" style="--x: 92%; --t: 18s; --d: -4s"></span><span class="hoja" style="--x: 30%; --t: 20s; --d: -13s"></span></div>
+          <h2 class="aparece">{{familia.titulo}}</h2>
+          {{#familia.grupos}}
+          <div class="familia-grupo aparece" style="--n: {{@indice}}">
+            <h3 class="subtitulo">{{titulo}}</h3>
+            <ul class="retratos">
+              {{#personas}}
+              <li class="retrato">
+                <div class="marco">{{#foto}}<img src="{{foto}}" alt="{{nombre}}" loading="lazy" />{{/foto}}{{^foto}}<svg viewBox="0 0 100 133" aria-hidden="true"><circle cx="50" cy="46" r="19" /><path d="M14 118 C16 88 32 74 50 74 C68 74 84 88 86 118 Z" /></svg>{{/foto}}</div>
+                <p>{{nombre}}</p>
+              </li>
+              {{/personas}}
+            </ul>
+          </div>
+          {{/familia.grupos}}
+        </section>
+        {{/familia}}
+
+        <!-- GALERÍA: retratos en movimiento dentro de un marco dorado -->
         {{#galeria}}
         <section class="section-slider">
           <div class="slider-photo">
             <figure class="slider-track" id="sliderTrack">
-              {{#galeria.fotos}}<img class="img" src="{{foto}}" alt="{{alt}}" />{{/galeria.fotos}}
+              {{#galeria.fotos}}<img class="img" src="{{foto}}" alt="{{alt}}" width="1000" height="1250" />{{/galeria.fotos}}
             </figure>
           </div>
         </section>
         {{/galeria}}
 
-        <!-- 8. INFO ADICIONAL -->
-        <section class="section-info-adicional">
-          {{#vestimenta}}
-          <div class="info-block">
-            <h2>{{vestimenta.titulo}}</h2>
-            <p>{{vestimenta.texto}}</p>
+        <!-- 10. CONFIRMACIÓN · EL MAPA: al tocar el botón, el pergamino se despliega y revela el formulario.
+             Se envía por WhatsApp (confirmacion.whatsapp); no se guarda en ningún servidor -->
+        <!-- PASE (boletos digitales): solo aparece cuando el link trae ?id=CODIGO -->
+        {{#boletos}}
+        <section class="escena escena-pase">
+          <div class="pase" data-boleto="{{boletos.evento}}" hidden>
+            <img class="pase-escudo" src="{{carta.escudo}}" alt="" width="240" height="280" />
+            <p class="pase-titulo">{{boletos.titulo}}</p>
+            <p class="pase-reservado">{{boletos.reservado}}</p>
+            <p class="pase-nombre" data-boleto-nombre></p>
+            <p class="pase-lugares" data-boleto-lugares></p>
           </div>
-          {{/vestimenta}}
-          {{#vestimenta}}{{#regalos}}<div class="info-separator"></div>{{/regalos}}{{/vestimenta}}
-          {{#regalos}}
-          <div class="info-block">
-            <h2>{{regalos.titulo}}</h2>
-            <p>{{regalos.texto}}</p>
-          </div>
-          {{/regalos}}
         </section>
+        {{/boletos}}
 
-        <!-- 9. CONFIRMACIÓN (RSVP por WhatsApp; el número va en confirmacion.whatsapp) -->
         {{#confirmacion}}
-        <section class="section-message">
-          <p>{{confirmacion.frase}}</p>
-          <b>{{confirmacion.destacado}}</b>
-          <form class="rsvp-form">
-            <h3>{{confirmacion.titulo}}</h3>
-            <input name="nombre" type="text" placeholder="{{confirmacion.campoNombre}}" required />
-            <input name="personas" type="number" min="1" placeholder="{{confirmacion.campoAsistentes}}" required />
-            <textarea name="mensaje" rows="3" placeholder="{{confirmacion.campoMensaje}}"></textarea>
-            <button type="submit" class="rsvp-btn">{{confirmacion.boton}}</button>
-          </form>
+        <section class="escena escena-mapa" id="mapa" data-confirma-whatsapp>
+          <h2 class="aparece">{{confirmacion.titulo}}</h2>
+          <p class="escena-intro aparece" style="--n: 1">{{confirmacion.frase}}</p>
+          <button class="boton-oro mapa-btn aparece" style="--n: 2" id="abrirMapa" aria-expanded="false" aria-controls="rsvpForm">{{confirmacion.botonMapa}}</button>
+          <div class="mapa aparece" style="--n: 3" id="mapaEncantado">
+            <div class="mapa-hoja mapa-izq" aria-hidden="true">
+              <svg viewBox="0 0 150 320" preserveAspectRatio="xMidYMid slice">
+                <g stroke-width="1.2">
+                  <rect x="15" y="18" width="60" height="40" /><rect x="85" y="60" width="50" height="62" />
+                  <rect x="18" y="150" width="46" height="72" /><rect x="80" y="210" width="56" height="42" />
+                  <rect x="20" y="262" width="40" height="40" />
+                </g>
+                <path d="M45 58 V150 M75 92 H85 M64 186 H112 V210 M40 222 V262" stroke-dasharray="4 4" />
+                <path d="M92 270 h30 M92 278 h30 M92 286 h30 M92 294 h30" />
+                <g class="huellas"><g class="huella" style="--i: 0" transform="translate(45 70) rotate(180) translate(3 0)"><ellipse rx="2.2" ry="3.6" /><circle cy="-5.2" r="1.4" /></g><g class="huella" style="--i: 1" transform="translate(46 86) rotate(180) translate(-3 0)"><ellipse rx="2.2" ry="3.6" /><circle cy="-5.2" r="1.4" /></g><g class="huella" style="--i: 2" transform="translate(44 102) rotate(180) translate(3 0)"><ellipse rx="2.2" ry="3.6" /><circle cy="-5.2" r="1.4" /></g><g class="huella" style="--i: 3" transform="translate(46 118) rotate(180) translate(-3 0)"><ellipse rx="2.2" ry="3.6" /><circle cy="-5.2" r="1.4" /></g><g class="huella" style="--i: 4" transform="translate(44 134) rotate(180) translate(3 0)"><ellipse rx="2.2" ry="3.6" /><circle cy="-5.2" r="1.4" /></g><g class="huella" style="--i: 5" transform="translate(50 160) rotate(150) translate(-3 0)"><ellipse rx="2.2" ry="3.6" /><circle cy="-5.2" r="1.4" /></g><g class="huella" style="--i: 6" transform="translate(62 174) rotate(120) translate(3 0)"><ellipse rx="2.2" ry="3.6" /><circle cy="-5.2" r="1.4" /></g><g class="huella" style="--i: 7" transform="translate(78 182) rotate(100) translate(-3 0)"><ellipse rx="2.2" ry="3.6" /><circle cy="-5.2" r="1.4" /></g><g class="huella" style="--i: 8" transform="translate(94 186) rotate(95) translate(3 0)"><ellipse rx="2.2" ry="3.6" /><circle cy="-5.2" r="1.4" /></g><g class="huella" style="--i: 9" transform="translate(110 190) rotate(95) translate(-3 0)"><ellipse rx="2.2" ry="3.6" /><circle cy="-5.2" r="1.4" /></g></g>
+              </svg>
+            </div>
+            <div class="mapa-hoja mapa-der" aria-hidden="true">
+              <svg viewBox="0 0 150 320" preserveAspectRatio="xMidYMid slice">
+                <g stroke-width="1.2">
+                  <rect x="18" y="28" width="52" height="52" /><rect x="82" y="18" width="50" height="82" />
+                  <rect x="28" y="128" width="92" height="50" /><rect x="22" y="220" width="42" height="72" />
+                  <rect x="84" y="232" width="46" height="58" />
+                </g>
+                <path d="M44 80 V128 M107 100 V128 M74 178 V232 M64 256 H84" stroke-dasharray="4 4" />
+                <circle cx="107" cy="58" r="12" />
+                <g class="huellas"><g class="huella" style="--i: 0" transform="translate(40 100) rotate(180) translate(3 0)"><ellipse rx="2.2" ry="3.6" /><circle cy="-5.2" r="1.4" /></g><g class="huella" style="--i: 1" transform="translate(42 116) rotate(180) translate(-3 0)"><ellipse rx="2.2" ry="3.6" /><circle cy="-5.2" r="1.4" /></g><g class="huella" style="--i: 2" transform="translate(48 132) rotate(160) translate(3 0)"><ellipse rx="2.2" ry="3.6" /><circle cy="-5.2" r="1.4" /></g><g class="huella" style="--i: 3" transform="translate(60 140) rotate(120) translate(-3 0)"><ellipse rx="2.2" ry="3.6" /><circle cy="-5.2" r="1.4" /></g><g class="huella" style="--i: 4" transform="translate(76 144) rotate(95) translate(3 0)"><ellipse rx="2.2" ry="3.6" /><circle cy="-5.2" r="1.4" /></g><g class="huella" style="--i: 5" transform="translate(92 146) rotate(95) translate(-3 0)"><ellipse rx="2.2" ry="3.6" /><circle cy="-5.2" r="1.4" /></g><g class="huella" style="--i: 6" transform="translate(108 150) rotate(120) translate(3 0)"><ellipse rx="2.2" ry="3.6" /><circle cy="-5.2" r="1.4" /></g><g class="huella" style="--i: 7" transform="translate(116 166) rotate(170) translate(-3 0)"><ellipse rx="2.2" ry="3.6" /><circle cy="-5.2" r="1.4" /></g><g class="huella" style="--i: 8" transform="translate(116 182) rotate(180) translate(3 0)"><ellipse rx="2.2" ry="3.6" /><circle cy="-5.2" r="1.4" /></g><g class="huella" style="--i: 9" transform="translate(114 200) rotate(180) translate(-3 0)"><ellipse rx="2.2" ry="3.6" /><circle cy="-5.2" r="1.4" /></g></g>
+              </svg>
+            </div>
+            <form class="rsvp-form" id="rsvpForm" inert>
+              <label>{{confirmacion.campoNombre}}
+                <input name="nombre" type="text" autocomplete="name" required />
+              </label>
+              <fieldset class="rsvp-asistencia">
+                <legend>{{confirmacion.campoAsistencia}}</legend>
+                <label><input type="radio" name="asistencia" value="si" required /> {{confirmacion.si}}</label>
+                <label><input type="radio" name="asistencia" value="no" /> {{confirmacion.no}}</label>
+              </fieldset>
+              <label>{{confirmacion.campoAsistentes}}
+                <input name="personas" type="number" min="0" inputmode="numeric" value="0" />
+              </label>
+              <label>{{confirmacion.campoMensaje}}
+                <textarea name="mensaje" rows="3"></textarea>
+              </label>
+              <button type="submit" class="boton-oro rsvp-btn">{{confirmacion.boton}}</button>
+              <p class="rsvp-nota">{{confirmacion.nota}}</p>
+            </form>
+          </div>
         </section>
         {{/confirmacion}}
 
-        <!-- 10. FOOTER -->
-        <footer>
-          {{footer.texto}}
-          <a href="{{footer.link}}" target="_blank">{{footer.marca}}</a>
-          {{footer.anio}}
+        <!-- MENÚ DISCRETO para saltar entre escenarios (se muestra cuando ya no está la carta) -->
+        <nav class="menu-magico" aria-label="{{menu.aria}}">
+          <button class="menu-boton" id="menuBoton" aria-expanded="false" aria-controls="menuLista">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" /></svg>
+            <span class="sr-solo">{{menu.boton}}</span>
+          </button>
+          <ul class="menu-lista" id="menuLista" hidden>
+            <li><a href="#invitacion">{{menu.inicio}}</a></li>
+            {{#musica}}<li><a href="#seccionMusica">{{menu.musica}}</a></li>{{/musica}}
+            {{#regalos}}<li><a href="#tesoreria">{{menu.regalos}}</a></li>{{/regalos}}
+            {{#ubicaciones}}<li><a href="#expreso">{{menu.viaje}}</a></li>{{/ubicaciones}}
+            {{#familia}}<li><a href="#familia">{{menu.familia}}</a></li>{{/familia}}
+            {{#confirmacion}}<li><a href="#mapa">{{menu.confirmar}}</a></li>{{/confirmacion}}
+          </ul>
+        </nav>
+
+        <!-- Pie de Mirai: igual en todos los modelos, no se quita -->
+        {{#footer}}
+        <footer class="pie-mirai">
+          <svg class="pie-logo" viewBox="50 0 166 180" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M 62.68,106 c -1.24,-5.17 6.22,-42.65 14.58,-36.64 c 2.72,2.72 16.16,8.98 13.97,13.57 c -8.82,16.32 -8.01,35.44 2.62,50.72 c 1.11,2.06 7.01,7.63 6.76,9.66 c -3.05,5.15 -7.54,10.67 -11.53,15.17 c -1.25,0.46 -2.36,0.18 -3.31,-0.84 c -14.8,-12.99 -23.01,-32.01 -23.09,-51.64 Z M 168.07,142.99 c 0.22,-0.62 0.5,-1.2 0.86,-1.76 c 15.33,-16.17 19.27,-38.33 8.52,-58.23 c -0.24,-0.8 -0.33,-1.61 -0.25,-2.44 c 1.55,-3.02 11.67,-9.46 14.94,-11.67 c 2.06,-0.78 3.59,-0.17 4.6,1.83 c 15.96,28.01 11,63.84 -12.5,86 c -1,0.98 -2.17,1.56 -3.52,1.75 c -2.92,-1.62 -11.31,-12.47 -12.65,-15.48 Z M 94.08,163 c 0.43,-1.03 0.99,-1.98 1.67,-2.85 c 2.49,-2.27 8.31,-12.88 11.57,-12.65 c 14.79,6.3 27.66,9.44 43.68,3.98 c 3.02,-0.5 9.89,-5.65 12.53,-3.43 c 3.34,3.94 6.55,7.98 9.65,12.12 c 1.27,1.75 2.17,3.09 0.33,4.88 c -8.95,7.32 -27.46,12.29 -39.03,11.7 c -9.93,0.9 -35.18,-5.02 -40.4,-13.75 Z" /><path fill="#a5cd39" fill-rule="evenodd" d="M 96.96,62 c 1.08,-45.55 69.3,-49.34 74.6,-2.38 c 1.78,22.01 -19.68,32.99 -29.75,49.71 c -2.48,3.8 -4.95,7.57 -7.44,11.31 c -0.42,-0.02 -0.75,-0.19 -1,-0.53 c -7.88,-13.42 -17.26,-24.72 -28.05,-35.86 c -5.47,-6.42 -8.25,-13.83 -8.36,-22.25 Z" /></svg>
+          <p>{{footer.texto}} {{footer.marca}}</p>
+          <p class="pie-frase">{{footer.frase}}</p>
+          <a class="pie-whatsapp" href="{{footer.whatsapp}}" target="_blank" rel="noopener">{{footer.whatsappTexto}}</a>
+          <nav aria-label="Redes de Mirai">
+            <a href="{{footer.instagram}}" target="_blank" rel="noopener">Instagram</a>
+            <a href="{{footer.facebook}}" target="_blank" rel="noopener">Facebook</a>
+            <a href="{{footer.tiktok}}" target="_blank" rel="noopener">TikTok</a>
+          </nav>
+          <small>{{footer.anio}}</small>
         </footer>
+        {{/footer}}
       </main>
 
       <script src="./assets/js/main.js"></script>
+      {{#boletos}}<script src="./assets/js/boletos.js"></script>{{/boletos}}
     </template>
 
     <script src="./assets/js/motor.js"></script>

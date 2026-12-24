@@ -1,136 +1,232 @@
 {
-  "_instrucciones": "Aquí se cambian TODOS los textos, fotos, links y datos de la invitación. Para ocultar una sección pon su clave en false (ejemplo: \"musica\": false). Los textos aceptan <br> para saltos de línea. La fecha de evento.inicio la usa la cuenta regresiva.",
+  "_instrucciones": "Aquí se cambian TODOS los textos, fotos, links y datos de la invitación. Para ocultar una sección pon su clave en false (ejemplo: \"musica\": false). Los textos aceptan <br> para saltos de línea. La fecha de evento.inicio (AAAA-MM-DDTHH:MM) la usan la cuenta regresiva y el calendario. El pase de boletos solo aparece cuando el link trae ?id=CODIGO.",
   "pagina": {
-    "titulo": "Modelo Harry Potter"
+    "titulo": "Mis XV · Valeria · Noche de hechizos"
   },
   "evento": {
-    "inicio": "2027-01-01T16:00"
+    "inicio": "2027-11-13T19:00",
+    "duracionHoras": 7
   },
   "sobre": {
     "instruccion": "Rompe el sello para leer tu carta",
     "botonAria": "Abrir la carta"
   },
   "carta": {
-    "escudo": "./assets/recursos/escudo.png",
-    "escudoAlt": "Escudo de Hogwarts",
-    "direccion": "A quien recibe esta lechuza",
-    "saludo": "Estimado invitado:",
+    "escudo": "./assets/img/escudo.svg",
+    "escudoAlt": "Escudo de la Academia XV",
+    "direccion": "Para ti, que llegaste hasta este sobre",
+    "saludo": "Querido invitado:",
     "parrafos": [
-      "Nos complace informarle que ha sido seleccionado para asistir a los XV años de Nombre: una noche llena de magia."
+      "Esta carta viajó de noche, entre velas y estrellas, para darte una noticia: cumplo quince años y quiero que estés conmigo.",
+      "Habrá música, baile y un poco de magia. Lo único que falta para que todo salga como lo soñé eres tú."
     ],
-    "despedida": "Con cariño,",
-    "firma": "Nombre",
+    "despedida": "Con todo mi cariño,",
+    "firma": "Valeria",
     "cargo": "La festejada",
     "boton": "Da clic para ver los detalles de la invitación"
   },
   "portada": {
-    "foto": "./assets/img/portada.jpg",
-    "fotoAlt": "Foto principal",
-    "evento": "Mis XV años",
-    "nombre": "Nombre"
+    "foto": "./assets/img/salon.webp",
+    "fotoAlt": "Gran salón iluminado con lámparas",
+    "evento": "Mis XV",
+    "nombre": "Valeria"
   },
   "musica": {
+    "titulo": "Un hechizo para escuchar",
+    "intro": "Toda gran historia tiene una melodía. Esta es la que acompaña la mía.",
     "archivo": "./assets/music/cancion.mp3",
-    "cancion": "Nombre de la canción",
-    "artista": "Artista",
-    "botonAria": "Reproducir música"
+    "cancion": "Noche de hechizos",
+    "artista": "Melodía original de Mirai",
+    "ayuda": "Toca la esfera para escuchar",
+    "botonAria": "Reproducir o pausar la canción"
   },
   "dedicatoria": {
-    "texto": "Mensaje de los papás o anfitriones para los invitados.",
-    "firma": "— Firma"
+    "texto": "Hace quince años llegaste a llenar la casa de risas y de preguntas. Hoy te vemos crecer y no nos alcanzan las palabras: gracias por dejarnos acompañarte. Esta noche es tuya.",
+    "firma": "— Tus papás, Lucía y Fernando"
   },
-  "invitacion": {
-    "titulo": "Te invitamos a celebrar",
-    "familia": [
-      {
-        "titulo": "Mis papás",
-        "nombres": [
-          "Nombre mamá",
-          "Nombre papá"
-        ]
-      },
-      {
-        "titulo": "Mis padrinos",
-        "nombres": [
-          "Nombre padrino/madrina"
-        ]
-      }
-    ],
-    "fecha": {
-      "dia": "SÁBADO",
-      "fecha": "01 · ENE · 2027",
-      "hora": "16:00 hrs"
+  "regalos": {
+    "titulo": "La bóveda de los deseos",
+    "texto": "Tu presencia es el mayor tesoro. Si deseas regalarme algo más, puedes hacerlo aquí.",
+    "boton": "Toca la bóveda para abrirla",
+    "efectivo": {
+      "mostrar": false,
+      "titulo": "Regalo en efectivo",
+      "datos": [
+        {
+          "etiqueta": "Banco",
+          "valor": ""
+        },
+        {
+          "etiqueta": "Titular",
+          "valor": ""
+        },
+        {
+          "etiqueta": "Número de cuenta",
+          "valor": ""
+        },
+        {
+          "etiqueta": "CLABE",
+          "valor": ""
+        }
+      ]
+    },
+    "mesa": {
+      "mostrar": false,
+      "titulo": "Mesa de regalos",
+      "texto": "",
+      "link": "",
+      "boton": "Ver mesa de regalos"
     }
   },
+  "ubicaciones": {
+    "titulo": "Tu boleto para una noche inolvidable",
+    "anden": "Andén XV · Salida nocturna",
+    "fecha": "Sáb 13 · Nov · 2027",
+    "etiquetas": {
+      "fecha": "Fecha",
+      "hora": "Hora",
+      "admite": "Admite un pasajero"
+    },
+    "lugares": [
+      {
+        "titulo": "Misa",
+        "salon": "Parroquia de San José",
+        "direccion": "Calle Hidalgo 120, Centro",
+        "hora": "19:00 hrs",
+        "mapa": "https://maps.google.com/?q=Parroquia+de+San+Jose",
+        "boton": "Ver ubicación"
+      },
+      {
+        "titulo": "Recepción",
+        "salon": "Salón Los Arcos",
+        "direccion": "Av. de las Rosas 455",
+        "hora": "21:00 hrs",
+        "mapa": "https://maps.google.com/?q=Salon+Los+Arcos",
+        "boton": "Ver ubicación"
+      }
+    ]
+  },
   "cuentaRegresiva": {
-    "titulo": "Solo faltan",
+    "titulo": "El tren parte en",
     "dias": "Días",
     "horas": "Horas",
     "minutos": "Min",
     "segundos": "Seg"
   },
-  "ubicaciones": {
-    "lugares": [
+  "vestimenta": {
+    "titulo": "Código de vestimenta",
+    "texto": "Formal. Si te animas, un detalle dorado o vino; el turquesa es solo para la festejada."
+  },
+  "familia": {
+    "titulo": "Las personas que han sido parte de mi historia",
+    "grupos": [
       {
-        "titulo": "Ceremonia",
-        "hora": "16:00 hrs",
-        "lugar": "Nombre y dirección del lugar",
-        "mapa": "#",
-        "boton": "Ver ubicación"
+        "titulo": "Mis papás",
+        "personas": [
+          {
+            "nombre": "Lucía Herrera",
+            "foto": ""
+          },
+          {
+            "nombre": "Fernando Ríos",
+            "foto": ""
+          }
+        ]
       },
       {
-        "titulo": "Recepción",
-        "hora": "18:00 hrs",
-        "lugar": "Nombre y dirección del lugar",
-        "mapa": "#",
-        "boton": "Ver ubicación"
+        "titulo": "Mis padrinos",
+        "personas": [
+          {
+            "nombre": "Andrea Ríos",
+            "foto": ""
+          },
+          {
+            "nombre": "Jorge Salinas",
+            "foto": ""
+          }
+        ]
       }
     ]
   },
   "galeria": {
     "fotos": [
       {
-        "foto": "./assets/img/foto1.jpg",
-        "alt": "Foto 1"
+        "foto": "./assets/img/xv-1.webp",
+        "alt": "Valeria con su vestido de XV"
       },
       {
-        "foto": "./assets/img/foto2.jpg",
-        "alt": "Foto 2"
+        "foto": "./assets/img/xv-2.webp",
+        "alt": "Valeria con su vestido de XV"
       },
       {
-        "foto": "./assets/img/foto3.jpg",
-        "alt": "Foto 3"
+        "foto": "./assets/img/xv-3.webp",
+        "alt": "Valeria con su vestido de XV"
       }
     ]
   },
-  "vestimenta": {
-    "titulo": "Vestimenta",
-    "texto": "Código de vestimenta y colores reservados."
-  },
-  "regalos": {
-    "titulo": "Mesa de regalos",
-    "texto": "Tu presencia es el mejor regalo."
-  },
   "confirmacion": {
-    "frase": "Los mejores momentos merecen ser compartidos",
-    "destacado": "¡Te esperamos!",
-    "titulo": "Confirma tu asistencia",
-    "whatsapp": "",
-    "campoNombre": "Nombre completo",
-    "campoAsistentes": "Número de asistentes",
-    "campoMensaje": "Mensaje (opcional)",
-    "boton": "Confirmar por WhatsApp",
+    "titulo": "¿Nos acompañas en esta aventura?",
+    "frase": "Despliega el mapa y déjanos saber si vendrás.",
+    "botonMapa": "Desplegar el mapa",
+    "whatsapp": "525500000000",
+    "campoNombre": "Nombre del invitado",
+    "campoAsistencia": "¿Asistirás?",
+    "si": "Sí, ahí estaré",
+    "no": "No podré asistir",
+    "campoAsistentes": "Número de acompañantes",
+    "campoMensaje": "Mensaje para la quinceañera (opcional)",
+    "boton": "Confirmar asistencia",
+    "nota": "Se abrirá WhatsApp con tu respuesta lista para enviar.",
     "mensajeWhatsapp": {
-      "saludo": "¡Hola! Confirmo mi asistencia a mis XV años.",
+      "saludo": "¡Hola! Esta es mi respuesta a la invitación de los XV años de Valeria.",
       "nombre": "Nombre",
-      "asistentes": "Número de asistentes",
+      "asistencia": "Asistencia",
+      "asistentes": "Acompañantes",
       "mensaje": "Mensaje"
     }
   },
+  "menu": {
+    "aria": "Escenarios de la invitación",
+    "boton": "Abrir el menú de escenarios",
+    "inicio": "Gran salón",
+    "musica": "Cielo nocturno",
+    "regalos": "Bóveda de regalos",
+    "viaje": "Tren y ubicación",
+    "familia": "Árbol familiar",
+    "confirmar": "Confirmar asistencia"
+  },
   "footer": {
-    "texto": "Diseñado por",
-    "marca": "Mirai",
-    "link": "https://www.facebook.com/profile.php?id=61568997140138",
-    "anio": "@2026"
+    "texto": "Invitación diseñada por",
+    "marca": "Mirai Contenido Digital",
+    "frase": "El futuro conecta.",
+    "whatsapp": "https://wa.me/525582932796?text=%C2%A1Hola%2C%20Mirai!%20Vi%20una%20invitaci%C3%B3n%20del%20modelo%20Hechizo%20y%20me%20gustar%C3%ADa%20una%20as%C3%AD.",
+    "whatsappTexto": "Quiero una invitación así",
+    "instagram": "https://www.instagram.com/mirai.cdigital/",
+    "facebook": "https://www.facebook.com/profile.php?id=61568997140138",
+    "tiktok": "https://www.tiktok.com/@mirai_contenidodigital",
+    "anio": "© 2026"
+  },
+  "calendario": {
+    "titulo": "Guarda la fecha",
+    "diasSemana": [
+      "D",
+      "L",
+      "M",
+      "M",
+      "J",
+      "V",
+      "S"
+    ],
+    "nota": "Marca este día en tu calendario: el sello rojo es nuestra noche.",
+    "google": "Google Calendar",
+    "ics": "Apple / Outlook",
+    "detalles": "Misa a las 7:00 PM y recepción a las 9:00 PM. ¡Te espero!",
+    "lugar": "Salón Los Arcos, Av. de las Rosas 455",
+    "evento": "XV años de Valeria"
+  },
+  "boletos": {
+    "evento": "DEMO",
+    "titulo": "Pase a la noche de hechizos",
+    "reservado": "Reservado para"
   }
 }

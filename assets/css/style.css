@@ -8,11 +8,15 @@
   align-items: center;
   justify-content: center;
   gap: 48px;
-  background: radial-gradient(circle at 50% 45%, #4a2e1c, var(--color-secondary) 70%);
-  transition: opacity 1.1s ease 0.45s;
+  background-image: url("../img/fondo.webp");
+  background-size: cover;
+  background-position: center;
+  overflow: hidden; /* el sobre abierto mide más que la pantalla: sin esto el celular se aleja */
+  transition: opacity 1.1s ease 0.45s, visibility 0s 1.6s;
 }
 .envelope-screen.fade-out {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 .envelope {
@@ -35,11 +39,30 @@
 .sobre-carta,
 .carta-papel {
   background:
-    radial-gradient(ellipse at 20% 30%, rgba(214, 164, 94, 0.35), transparent 45%),
-    radial-gradient(ellipse at 80% 75%, rgba(205, 150, 80, 0.3), transparent 50%),
-    radial-gradient(ellipse at 60% 20%, rgba(255, 248, 230, 0.6), transparent 40%),
+    radial-gradient(
+      ellipse at 20% 30%,
+      rgba(214, 164, 94, 0.35),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 80% 75%,
+      rgba(205, 150, 80, 0.3),
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 60% 20%,
+      rgba(255, 248, 230, 0.6),
+      transparent 40%
+    ),
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .15 0 0 0 .14 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
     var(--color-pergamino);
+}
+/* El sobre usa la textura de recursos; la carta grande conserva el pergamino de arriba */
+.sobre-fondo,
+.sobre-cuerpo,
+.solapa-papel,
+.sobre-carta {
+  background: url("../img/pergamino.webp") center / cover, var(--color-pergamino);
 }
 .sobre-fondo {
   position: absolute;
@@ -106,9 +129,12 @@
   height: 62%;
   z-index: 4;
   transform-origin: top;
-  filter: drop-shadow(0 1px 0 rgba(70, 45, 20, 0.8)) drop-shadow(0 4px 4px rgba(60, 35, 10, 0.3));
+  filter: drop-shadow(0 1px 0 rgba(70, 45, 20, 0.8))
+    drop-shadow(0 4px 4px rgba(60, 35, 10, 0.3));
   /* z-index cambia justo cuando la solapa pasa la vertical, para que quede detrás de la carta */
-  transition: transform 0.9s cubic-bezier(0.45, 0, 0.25, 1) 0.3s, z-index 0s 0.72s;
+  transition:
+    transform 0.9s cubic-bezier(0.45, 0, 0.25, 1) 0.3s,
+    z-index 0s 0.72s;
 }
 .solapa-papel {
   height: 100%;
@@ -132,7 +158,9 @@
   background: none;
   cursor: pointer;
   filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.45));
-  transition: transform 0.5s ease-in, opacity 0.5s ease-in;
+  transition:
+    transform 0.5s ease-in,
+    opacity 0.5s ease-in;
   animation: latido 2.4s ease-in-out infinite;
 }
 .wax-seal img {
@@ -152,7 +180,7 @@
   font-family: var(--font-carta);
   font-style: italic;
   font-size: 1.05rem;
-  color: #e9cf86;
+  color: #850000;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
   animation: destello 2.6s ease-in-out infinite;
   transition: opacity 0.4s;
@@ -192,7 +220,9 @@
   position: absolute;
   inset: 20px 12px;
   filter: url(#papel-roto);
-  box-shadow: inset 0 0 40px rgba(110, 60, 15, 0.55), inset 0 0 6px rgba(80, 40, 10, 0.6);
+  box-shadow:
+    inset 0 0 40px rgba(110, 60, 15, 0.55),
+    inset 0 0 6px rgba(80, 40, 10, 0.6);
 }
 .carta-texto {
   position: relative;
@@ -313,147 +343,929 @@
   position: relative;
   padding: 0;
 }
+/* "Mis XV" y el nombre van encima de la foto, que queda de fondo */
+.home-titulos {
+  position: absolute;
+  top: 9%;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  /* Mide lo que mide "Mis XV" para que el nombre se alinee a su orilla derecha, como en los títulos de las películas */
+  width: fit-content;
+  margin: 0 auto;
+  /* Sombra neutra para que el dorado se lea sobre cualquier foto */
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+}
+/* Degradado dorado en "Mis XV" */
+.home-evento {
+  background: linear-gradient(180deg, #fff1b8, #e3b64a 45%, #a8781d 70%, #f2d27a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* Line-height y padding amplios: con el texto recortado al degradado, las letras altas se cortaban */
+.home-evento {
+  padding-top: 0.15em;
+  font-family: var(--font-magia);
+  font-size: 5.5rem;
+  line-height: 1.25;
+}
+/* Nombre en marfil, chico, pegado bajo "Mis XV" y centrado */
+.home-nombre {
+  margin-top: -0.9rem;
+  font-family: var(--font-nombre);
+  font-size: 3.4rem;
+  line-height: 1.1;
+  text-align: center;
+  color: #f7eed6;
+}
+/* ===== VELAS FLOTANTES ===== */
+/* Termina donde empieza la sección de música (que sube 260px sobre la foto) */
+.velas {
+  position: absolute;
+  inset: 0 0 280px;
+  z-index: 1;
+  pointer-events: none;
+}
+.vela {
+  position: absolute;
+  left: var(--x);
+  top: -12%;
+  width: calc(9px * var(--s));
+  height: calc(44px * var(--s));
+  border-radius: 2px 2px 3px 3px;
+  background: linear-gradient(90deg, #cdbb8f, #fbf4e0 40%, #c4b083);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
+  opacity: calc(0.5 + 0.5 * var(--s));
+  animation:
+    caer var(--t) linear var(--d) infinite,
+    balanceo 3s ease-in-out var(--d) infinite alternate;
+}
+/* Llama: gota con centro blanco que parpadea */
+.vela::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 1px);
+  width: calc(8px * var(--s));
+  height: calc(16px * var(--s));
+  translate: -50% 0;
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  background: radial-gradient(ellipse at 50% 72%, #fff 0 18%, #ffe08a 40%, #ff9d2e 72%, transparent 76%);
+  transform-origin: bottom;
+  animation: llama 0.9s ease-in-out var(--d) infinite alternate;
+}
+/* Luz de la vela: es la iluminación real de la llama, no un adorno */
+.vela::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: calc(70px * var(--s));
+  aspect-ratio: 1;
+  translate: -50% 40%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 196, 90, 0.4), transparent 65%);
+  animation: halo 2.2s ease-in-out var(--d) infinite alternate;
+}
+/* Cae de arriba hasta la música: aparece al entrar y se desvanece al final */
+@keyframes caer {
+  0% {
+    top: -12%;
+    opacity: 0;
+  }
+  12%,
+  78% {
+    opacity: calc(0.5 + 0.5 * var(--s));
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+@keyframes balanceo {
+  from {
+    transform: translateX(-6px) rotate(-3deg);
+  }
+  to {
+    transform: translateX(6px) rotate(3deg);
+  }
+}
+@keyframes llama {
+  to {
+    transform: scaleY(1.18) skewX(4deg);
+  }
+}
+@keyframes halo {
+  to {
+    opacity: 0.55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vela,
+  .vela::before,
+  .vela::after {
+    animation: none;
+  }
+}
+
 .home-img {
   width: 100%;
   height: auto;
 }
-.home-title {
-  padding: 24px 20px;
-}
-.home-evento {
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  font-size: 0.85rem;
-}
-.home-title h1 {
-  font-size: 3rem;
-  line-height: 1.1;
+/* La foto se oscurece abajo hacia el color de la sección de música (no al blanco) */
+.section-home::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  z-index: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(18, 10, 20, 0.35) 35%,
+    rgba(18, 10, 20, 0.8) 70%,
+    var(--color-noche)
+  );
+  pointer-events: none;
 }
 
-/* ===== MÚSICA ===== */
-.music-card {
-  background: var(--color-card);
-  border-radius: 16px;
-  padding: 20px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+/* ===== MÚSICA: "Un hechizo para escuchar" ===== */
+/* Fondo del gran salón de noche. Sube 260px sobre la portada (el título queda sobre la foto oscurecida),
+   arriba se funde con la foto y abajo con el pergamino de la sección siguiente */
+.section-music {
+  position: relative;
+  margin-top: -260px;
+  padding: 110px 24px 170px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(116, 0, 1, 0.35), transparent 60%),
+    radial-gradient(ellipse at 15% 70%, rgba(70, 28, 90, 0.45), transparent 50%),
+    linear-gradient(
+      to bottom,
+      transparent,
+      var(--color-noche) 160px,
+      var(--color-noche) calc(100% - 170px),
+      var(--color-bg)
+    );
+  color: #efe3c4;
+  isolation: isolate; /* para que el campo y las estrellas queden entre el fondo y el contenido */
 }
-.song-title {
-  font-weight: 700;
+/* Cielo nocturno de noche: la foto de día se tiñe de azul nocturno (multiply) y el cielo se oscurece */
+.section-music::before {
+  content: "";
+  position: absolute;
+  inset: 120px 0 140px;
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, rgba(10, 8, 25, 0.85), rgba(10, 8, 25, 0.2) 45%, rgba(10, 8, 25, 0.45)),
+    linear-gradient(rgba(22, 28, 80, 0.75), rgba(22, 28, 80, 0.75)),
+    url("../img/cielo.webp") center 30% / cover;
+  background-blend-mode: normal, multiply, normal;
+  -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 80%, transparent);
+  mask-image: linear-gradient(transparent, #000 18%, #000 80%, transparent);
+  pointer-events: none;
 }
-.artist-name {
-  font-size: 0.85rem;
-  opacity: 0.7;
+/* Estrellas titilando despacio en el cielo, sobre el campo */
+.section-music::after {
+  content: "";
+  position: absolute;
+  inset: 120px 0 45%;
+  z-index: -1;
+  -webkit-mask-image: linear-gradient(transparent, #000 15%, #000 60%, transparent);
+  mask-image: linear-gradient(transparent, #000 15%, #000 60%, transparent);
+  background:
+    radial-gradient(circle, rgba(255, 248, 220, 0.9) 0 1px, transparent 2px) 0 0 / 83px 97px,
+    radial-gradient(circle, rgba(245, 215, 122, 0.6) 0 1px, transparent 1.8px) 40px 30px / 61px 73px;
+  animation: particulas 40s linear infinite;
+  pointer-events: none;
 }
-.play-button {
-  margin: 12px auto;
-  width: 48px;
-  height: 48px;
+.section-music > * {
+  position: relative;
+}
+.section-music h2 {
+  font-size: clamp(1.8rem, 8vw, 2.4rem);
+  line-height: 1.2;
+  color: #e9cf86;
+}
+.musica-intro {
+  max-width: 30ch;
+  margin: 10px auto 0;
+  font-family: var(--font-carta);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: #d9c9a3;
+}
+
+/* Esfera: botón de reproducir. Flota siempre; al sonar gira, brilla y suelta polvo dorado */
+.esfera {
+  display: block;
+  width: min(72vw, 280px);
+  margin: 72px auto 0; /* deja lugar al globo de ayuda */
+  padding: 0;
   border: none;
-  border-radius: 50%;
-  background: var(--color-primary);
-  color: #fff;
-  font-size: 1.2rem;
+  background: none;
   cursor: pointer;
+  animation: revolotear 3.2s ease-in-out infinite;
+  -webkit-tap-highlight-color: transparent;
+}
+.esfera:focus-visible {
+  outline: 1px dashed #e9cf86;
+  outline-offset: 6px;
+}
+.esfera-svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  transition: filter 0.8s;
+}
+.anillo {
+  transform-origin: 120px 62px;
+  animation: girar 18s linear infinite;
+}
+.chispas {
+  animation: titilar 2.4s ease-in-out infinite alternate;
+}
+.grabado {
+  transform-origin: 120px 62px;
+}
+/* Brillo de la esfera encendida: es su luz mágica, pedida en el diseño */
+.sonando .esfera-svg {
+  filter: drop-shadow(0 0 14px rgba(242, 205, 92, 0.75));
+}
+.sonando .anillo {
+  animation-duration: 5s;
+}
+.sonando .grabado {
+  animation: girar 3s linear infinite;
+}
+/* Polvo dorado que sale de la esfera mientras suena */
+.esfera::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -30px;
+  width: 170px;
+  height: 120px;
+  translate: -50% 0;
+  background:
+    radial-gradient(circle, #f5d77a 0 1.5px, transparent 2.5px) 0 0 / 30px 32px,
+    radial-gradient(circle, #fff3c4 0 1px, transparent 2px) 15px 10px / 23px 27px;
+  -webkit-mask-image: radial-gradient(closest-side, #000, transparent);
+  mask-image: radial-gradient(closest-side, #000, transparent);
+  opacity: 0;
+  transition: opacity 0.8s;
+  pointer-events: none;
+}
+.esfera {
+  position: relative;
+}
+.sonando .esfera::after {
+  opacity: 1;
+  animation: polvo 2.6s linear infinite;
+}
+/* Globo transparente tipo cristal con flecha hacia la esfera */
+.esfera-tip {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  translate: -50% 0;
+  padding: 8px 16px;
+  border: 1px solid rgba(233, 207, 134, 0.45);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-family: var(--font-carta);
+  font-style: italic;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  color: #f7eed6;
+  transition: opacity 0.5s;
+  animation: tip 2.4s ease-in-out infinite;
+}
+.esfera-tip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% 0;
+  border: 7px solid transparent;
+  border-top-color: rgba(233, 207, 134, 0.45);
+}
+.tocada .esfera-tip {
+  opacity: 0;
+  animation: none;
+}
+@keyframes tip {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.musica-cancion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 28px;
+  font-size: 1.1rem;
+}
+.musica-cancion b {
+  font-weight: 600;
+  color: #f7eed6;
+}
+.nota {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: #e9cf86;
 }
 .progress-container {
-  height: 4px;
-  background: rgba(0, 0, 0, 0.1);
-  border-radius: 4px;
+  max-width: 220px;
+  height: 2px;
+  margin: 12px auto 0;
+  background: rgba(233, 207, 134, 0.2);
+  border-radius: 2px;
   overflow: hidden;
 }
 .progress {
   width: 0;
   height: 100%;
-  background: var(--color-accent);
+  background: linear-gradient(90deg, #a8781d, #f2d27a);
 }
 
-/* ===== PALABRAS ===== */
-.section-palabras p {
+@keyframes revolotear {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes aletear {
+  from {
+    transform: rotate(-12deg);
+  }
+  to {
+    transform: rotate(10deg);
+  }
+}
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes polvo {
+  from {
+    background-position: 0 32px, 15px 37px;
+  }
+  to {
+    background-position: 0 0, 15px 10px;
+  }
+}
+@keyframes particulas {
+  to {
+    background-position: 0 -97px, 40px -43px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-music::after,
+  .esfera,
+  .anillo,
+  .chispas,
+  .sonando .grabado,
+  .sonando .esfera::after {
+    animation: none;
+  }
+}
+
+/* =====================================================================
+   ESCENARIOS DESPUÉS DE LA MÚSICA
+   Paleta del recorrido en variables.css: --noche-negro, --noche-borgona, --noche-oro, --noche-pergamino, --noche-morado
+   ===================================================================== */
+[hidden] {
+  display: none !important;
+}
+.sr-solo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.escena {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 72px 24px;
+  background: var(--noche-negro);
+  color: var(--noche-pergamino);
+}
+.escena h2 {
+  font-size: clamp(1.6rem, 7.4vw, 2.3rem); /* Cinzel es ancha: en celular baja para no cortar palabras largas */
+  overflow-wrap: break-word;
+  line-height: 1.15;
+  color: var(--noche-oro);
+}
+.escena .subtitulo {
+  color: var(--noche-oro);
+}
+.escena-intro {
+  max-width: 32ch;
+  margin: 12px auto 0;
+  font-family: var(--font-carta);
   font-style: italic;
+  font-size: 1.1rem;
+  color: rgba(232, 213, 169, 0.85);
 }
-.section-palabras small {
-  display: block;
-  margin-top: 12px;
+/* Revelado como tinta al entrar en pantalla; --n escalona los elementos */
+.aparece {
+  opacity: 0;
+  transform: translateY(16px);
+  filter: blur(3px);
+  transition: opacity 0.9s ease, transform 0.9s ease, filter 0.9s ease;
+  transition-delay: calc(var(--n, 0) * 0.15s);
 }
-
-/* ===== INFO ===== */
-.section-info h2 {
-  font-size: 2rem;
-  margin-bottom: 20px;
+.en-vista .aparece {
+  opacity: 1;
+  transform: none;
+  filter: none;
 }
-.info-content {
-  margin-bottom: 16px;
-}
-.info-content ul {
-  list-style: none;
-}
-.date-box {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-top: 24px;
-  padding: 16px;
-  border: 2px solid var(--color-primary);
-  border-radius: 12px;
-}
-.date-box strong {
-  font-family: var(--font-title);
-  font-size: 1.6rem;
-  color: var(--color-primary);
-}
-
-/* ===== TIMER ===== */
-.date-time {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  list-style: none;
-  margin-top: 16px;
-}
-.date-time li {
-  background: var(--color-card);
-  border-radius: 10px;
-  padding: 10px 0;
-}
-.time_number {
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: var(--color-primary);
-}
-.time_txt {
-  font-size: 0.75rem;
-}
-
-/* ===== UBICACIONES ===== */
-.section-place {
-  display: grid;
-  gap: 20px;
-}
-.place-card {
-  background: var(--color-card);
-  border-radius: 16px;
-  padding: 24px 20px;
-}
-.place-btn,
-.rsvp-btn {
+/* Botón dorado común a los escenarios */
+.boton-oro {
+  position: relative;
   display: inline-block;
   margin-top: 16px;
-  padding: 12px 24px;
-  border: none;
-  border-radius: 30px;
-  background: var(--color-primary);
-  color: #fff;
+  padding: 12px 26px;
+  border: 1px solid var(--noche-oro);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(215, 183, 122, 0.25), rgba(215, 183, 122, 0.08));
+  color: var(--noche-pergamino);
   font: inherit;
+  font-size: 1.05rem;
   text-decoration: none;
   cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+.boton-oro:hover {
+  background: rgba(215, 183, 122, 0.35);
+}
+.boton-oro:active {
+  transform: scale(0.97);
+}
+.boton-oro:focus-visible,
+.boveda-puerta:focus-visible,
+.menu-boton:focus-visible {
+  outline: 2px solid var(--noche-oro);
+  outline-offset: 4px;
 }
 
-/* ===== GALERÍA ===== */
-.section-slider {
+/* ===== DEDICATORIA: el pergamino se oscurece hacia la noche del siguiente escenario ===== */
+.section-palabras.escena {
+  padding: 40px 32px 150px;
+  background: linear-gradient(var(--color-bg) 50%, var(--noche-negro));
+  color: var(--color-tinta);
+}
+.section-palabras p {
+  font-family: var(--font-carta);
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+.section-palabras small {
+  margin-top: 12px;
+}
+.ornamento {
+  display: block;
+  width: 140px;
+  height: 14px;
+  margin: 0 auto 20px;
+  background:
+    radial-gradient(circle, var(--noche-oro) 0 3px, transparent 4px) center / 14px 14px no-repeat,
+    linear-gradient(90deg, transparent, var(--noche-oro), transparent) center / 100% 1px no-repeat;
+}
+
+/* ===== REGALOS · LA BÓVEDA: salón de mármol con columnas y una bóveda dorada ===== */
+.escena-tesoreria {
+  background:
+    radial-gradient(ellipse at 50% 58%, rgba(215, 183, 122, 0.2), transparent 55%),
+    repeating-linear-gradient(90deg, transparent 0 9%, rgba(232, 213, 169, 0.07) 9% 11%, transparent 11% 20%),
+    linear-gradient(var(--noche-negro), #1c1620 55%, var(--noche-negro));
+}
+.boveda {
+  position: relative;
+  width: min(68vw, 240px);
+  aspect-ratio: 1;
+  margin: 36px auto 0;
+  perspective: 900px;
+}
+/* Tesoro que se ve al abrir: luz dorada y monedas */
+.boveda-interior {
+  position: absolute;
+  inset: 5%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff1b8, #d7b77a 25%, #7a5418 58%, #1a1208 75%);
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.85);
+}
+.boveda-interior::after {
+  content: "";
+  position: absolute;
+  inset: 40% 18% 14%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f2d27a 0 5px, #a8781d 6px, transparent 7px) 0 0 / 20px 16px;
+}
+.boveda-puerta {
+  position: absolute;
+  inset: 0;
   padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transform-origin: 4% 50%;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.6));
+  transition: transform 1.2s cubic-bezier(0.6, 0, 0.3, 1) 0.6s;
+}
+.boveda-puerta svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.rueda {
+  transform-origin: 100px 100px;
+  transition: transform 0.9s ease-in-out;
+}
+.perilla {
+  stroke: none;
+}
+/* Primero gira la rueda y después se abre la puerta */
+.abierta .rueda {
+  transform: rotate(270deg);
+}
+.abierta .boveda-puerta {
+  transform: rotateY(-75deg);
+}
+.boveda-ayuda {
+  margin-top: 16px;
+  font-family: var(--font-carta);
+  font-style: italic;
+  color: var(--noche-oro);
+  transition: opacity 0.4s;
+}
+.abierta + .boveda-ayuda {
+  opacity: 0;
+}
+.boveda-info {
+  display: grid;
+  gap: 16px;
+  max-width: 360px;
+  margin: 24px auto 0;
+  animation: emerger 0.9s ease both;
+}
+.tesoro {
+  padding: 20px;
+  border: 1px solid rgba(215, 183, 122, 0.5);
+  border-radius: 6px;
+  background: rgba(232, 213, 169, 0.06);
+}
+.tesoro p {
+  margin-top: 8px;
+  font-size: 1.1rem;
+}
+.tesoro p span {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(232, 213, 169, 0.65);
+}
+
+/* ===== UBICACIÓN · EL EXPRESO: estación nocturna con faroles, tren rojo y boletos ===== */
+.escena-expreso {
+  background:
+    radial-gradient(circle at 14% 20%, rgba(255, 190, 100, 0.22), transparent 16%),
+    radial-gradient(circle at 86% 20%, rgba(255, 190, 100, 0.22), transparent 16%),
+    linear-gradient(var(--noche-negro), #1d1622 45%, #261c25 70%, var(--noche-negro));
+}
+.estacion {
+  max-width: 380px;
+  margin: 22px auto 0;
+}
+.anden {
+  display: inline-block;
+  padding: 8px 20px;
+  border: 1px solid var(--noche-oro);
+  background: #1a1410;
+  font-family: var(--font-carta);
+  font-size: 1.15rem;
+  color: var(--noche-oro);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
+}
+.tren-caja {
+  position: relative;
+  margin-top: 20px;
+}
+.tren {
+  display: block;
+  width: 100%;
+}
+.en-vista .tren {
+  animation: llegar 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.tren-cuerpo {
+  animation: traqueteo 0.45s ease-in-out infinite alternate;
+}
+/* Vapor que sale de la chimenea */
+.vapor {
+  position: absolute;
+  left: 84%;
+  top: 18%;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.55), transparent 70%);
+  animation: vapor 3s ease-out infinite;
+  pointer-events: none;
+}
+.vapor:nth-of-type(2) {
+  animation-delay: -1s;
+}
+.vapor:nth-of-type(3) {
+  animation-delay: -2s;
+}
+/* Boleto: entra deslizándose al aparecer el escenario */
+.boleto {
+  display: flex;
+  max-width: 360px;
+  margin: 28px auto 0;
+  text-align: left;
+  color: var(--color-tinta);
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.5));
+  opacity: 0;
+  transform: translateX(50px) rotate(4deg);
+  transition: opacity 0.9s ease, transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(0.5s + var(--n) * 0.3s);
+}
+.en-vista .boleto {
+  opacity: 1;
+  transform: none;
+}
+/* Franja vino arriba como fondo (no como borde) para que respete las esquinas redondeadas */
+.boleto-cuerpo,
+.boleto-talon {
+  background: linear-gradient(var(--noche-borgona) 0 10px, var(--noche-pergamino) 10px);
+}
+.boleto-cuerpo {
+  flex: 1;
+  padding: 26px 18px 20px;
+  border-radius: 8px 0 0 8px;
+}
+.boleto-talon {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 70px;
+  padding: 22px 8px 12px;
+  border-left: 2px dashed rgba(74, 23, 39, 0.45);
+  border-radius: 0 8px 8px 0;
+}
+/* Muescas de la perforación */
+.boleto-talon::before,
+.boleto-talon::after {
+  content: "";
+  position: absolute;
+  left: -9px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #1d1622;
+}
+.boleto-talon::before {
+  top: -8px;
+}
+.boleto-talon::after {
+  bottom: -8px;
+}
+.boleto-talon span {
+  writing-mode: vertical-rl;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.boleto-talon b {
+  font-family: var(--font-carta);
+  font-size: 1.5rem;
+  color: var(--noche-borgona);
+}
+.boleto-tipo {
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--noche-borgona);
+}
+.boleto-salon {
+  margin-top: 2px;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  color: var(--noche-borgona);
+}
+.boleto-direccion {
+  margin-top: 4px;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.boleto-datos {
+  display: flex;
+  gap: 24px;
+  margin-top: 12px;
+}
+.boleto-datos dt {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.boleto-datos dd {
+  font-weight: 600;
+}
+.boleto .boton-oro {
+  border-color: var(--noche-borgona);
+  background: var(--noche-borgona);
+}
+/* Al tocar "Ver ubicación": el botón se sella y suelta una bocanada de vapor */
+.boton-oro.pitando {
+  animation: sellar 0.4s ease;
+}
+.boton-oro.pitando::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.85), transparent 70%);
+  animation: bocanada 0.9s ease-out forwards;
+  pointer-events: none;
+}
+
+/* ===== CUENTA REGRESIVA: tablero de salidas ===== */
+.escena-reloj {
+  padding-top: 32px;
+}
+.tablero {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-width: 360px;
+  margin: 20px auto 0;
+  list-style: none;
+}
+.tablero li {
+  padding: 12px 6px 10px;
+  border: 1px solid rgba(215, 183, 122, 0.35);
+  border-radius: 6px;
+  background: linear-gradient(#1f1923 50%, #17121b 50%);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+.time_number {
+  font-family: var(--font-carta);
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--noche-oro);
+  font-variant-numeric: tabular-nums;
+}
+.time_txt {
+  margin-top: 6px;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(232, 213, 169, 0.7);
+}
+
+/* ===== VESTIMENTA: nota en pergamino ===== */
+.escena-vestimenta {
+  background: linear-gradient(var(--noche-negro), #241b2a 50%, var(--noche-negro));
+}
+.nota-pergamino {
+  max-width: 340px;
+  margin: 22px auto 0;
+  padding: 26px 24px;
+  border-radius: 4px;
+  background: var(--noche-pergamino);
+  box-shadow: inset 0 0 30px rgba(110, 60, 15, 0.4), 0 12px 24px rgba(0, 0, 0, 0.5);
+  font-family: var(--font-carta);
+  font-size: 1.15rem;
+  color: var(--color-tinta);
+  rotate: -1.5deg;
+}
+
+/* ===== PADRES Y PADRINOS · ÁRBOL FAMILIAR ===== */
+.escena-arbol {
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(74, 23, 39, 0.45), transparent 60%),
+    linear-gradient(var(--noche-negro), var(--noche-morado) 50%, var(--noche-negro));
+}
+/* Ramas doradas que se dibujan al aparecer el escenario */
+.arbol {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  z-index: -1;
+  width: min(120%, 560px);
+  height: 100%;
+  translate: -50% 0;
+  fill: none;
+  stroke: var(--noche-oro);
+  stroke-linecap: round;
+  opacity: 0.32;
+}
+.arbol path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 2.6s ease;
+}
+.en-vista .arbol path {
+  stroke-dashoffset: 0;
+}
+.hojas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.hoja {
+  position: absolute;
+  top: -20px;
+  left: var(--x);
+  width: 9px;
+  height: 13px;
+  border-radius: 0 100% 0 100%;
+  background: linear-gradient(135deg, #f2d27a, #a8781d);
+  opacity: 0.7;
+  animation: hoja var(--t) linear var(--d) infinite;
+}
+.familia-grupo {
+  margin-top: 36px;
+}
+.retratos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 22px 28px;
+  margin-top: 14px;
+  list-style: none;
+}
+.retrato {
+  width: 124px;
+}
+/* Marco ovalado dorado, como un retrato mágico */
+.marco {
+  width: 110px;
+  aspect-ratio: 3 / 4;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 3px solid var(--noche-oro);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #4a3a55, var(--noche-morado));
+  box-shadow:
+    0 0 0 5px var(--noche-negro),
+    0 0 0 6px rgba(215, 183, 122, 0.55),
+    0 12px 22px rgba(0, 0, 0, 0.6);
+}
+.marco img,
+.marco svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.marco img {
+  object-fit: cover;
+}
+.marco svg {
+  fill: rgba(215, 183, 122, 0.35);
+}
+.retrato p {
+  margin-top: 14px;
+  font-family: var(--font-carta);
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+/* ===== GALERÍA: retratos en movimiento con marco dorado ===== */
+.section-slider {
+  padding: 24px 24px 64px;
+  background: var(--noche-negro);
 }
 .slider-photo {
   overflow: hidden;
+  border: 2px solid var(--noche-oro);
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 6px var(--noche-negro),
+    0 0 0 7px rgba(215, 183, 122, 0.5),
+    0 16px 30px rgba(0, 0, 0, 0.6);
   transition: height 0.5s;
 }
 .slider-track {
@@ -467,43 +1279,403 @@
   height: auto;
 }
 
-/* ===== INFO ADICIONAL ===== */
-.info-separator {
-  width: 60%;
-  height: 2px;
-  margin: 24px auto;
-  background: var(--color-accent);
+/* ===== CONFIRMACIÓN · EL MAPA: pergamino plegado que se despliega ===== */
+.escena-mapa {
+  background:
+    radial-gradient(ellipse at 50% 65%, rgba(74, 23, 39, 0.45), transparent 65%),
+    var(--noche-negro);
 }
-
-/* ===== RSVP ===== */
+.mapa {
+  position: relative;
+  max-width: 380px;
+  margin: 24px auto 0;
+  perspective: 1400px;
+}
+.mapa-hoja,
+.rsvp-form {
+  background:
+    radial-gradient(ellipse at 25% 20%, rgba(214, 164, 94, 0.3), transparent 45%),
+    radial-gradient(ellipse at 75% 80%, rgba(205, 150, 80, 0.28), transparent 50%),
+    var(--noche-pergamino);
+  box-shadow: inset 0 0 34px rgba(110, 60, 15, 0.45);
+}
+/* Las dos hojas tapan el formulario; al abrir giran hacia los lados */
+.mapa-hoja {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 50%;
+  backface-visibility: hidden;
+  transition: transform 1.3s cubic-bezier(0.6, 0, 0.3, 1);
+}
+.mapa-izq {
+  left: 0;
+  transform-origin: left;
+  border-right: 1px solid rgba(59, 36, 20, 0.35);
+}
+.mapa-der {
+  right: 0;
+  transform-origin: right;
+}
+.mapa-hoja svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--color-tinta);
+  opacity: 0.7;
+}
+.abierto .mapa-izq {
+  transform: rotateY(-178deg);
+}
+.abierto .mapa-der {
+  transform: rotateY(178deg);
+}
+.abierto .mapa-hoja {
+  pointer-events: none;
+}
+/* Huellas que caminan solas por los pasillos */
+.huella {
+  fill: var(--color-tinta);
+  stroke: none;
+  opacity: 0;
+  animation: pisada 5s linear infinite;
+  animation-delay: calc(var(--i) * 0.45s);
+}
+/* El botón se va cuando el mapa ya está desplegado */
+.mapa-btn[aria-expanded="true"] {
+  display: none;
+}
 .rsvp-form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-top: 24px;
-  padding: 20px;
-  background: var(--color-card);
-  border-radius: 16px;
+  gap: 16px;
+  padding: 28px 22px;
+  border-radius: 4px;
+  text-align: left;
+  color: var(--color-tinta);
 }
-.rsvp-form input,
-.rsvp-form textarea,
-.rsvp-form .rsvp-btn {
-  width: 100%;
-  font: inherit;
+.rsvp-form label,
+.rsvp-form legend {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--font-carta);
+  font-size: 1.05rem;
 }
-.rsvp-form input,
+.rsvp-form input:not([type="radio"]),
 .rsvp-form textarea {
-  padding: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.2);
-  border-radius: 8px;
+  padding: 10px 12px;
+  border: 1px solid rgba(59, 36, 20, 0.35);
+  border-radius: 4px;
+  background: rgba(255, 250, 235, 0.65);
+  font-family: var(--font-text);
+  font-size: 1.1rem;
+  color: var(--color-tinta);
+}
+.rsvp-form input:focus-visible,
+.rsvp-form textarea:focus-visible {
+  outline: 2px solid var(--noche-borgona);
+  outline-offset: 1px;
+}
+.rsvp-asistencia {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  border: none;
+}
+.rsvp-asistencia legend {
+  width: 100%;
+  margin-bottom: 6px;
+}
+.rsvp-asistencia label {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+.rsvp-asistencia input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--noche-borgona);
+}
+.rsvp-form .boton-oro {
+  align-self: center;
+  border-color: var(--noche-borgona);
+  background: var(--noche-borgona);
+}
+.rsvp-nota {
+  font-size: 0.9rem;
+  font-style: italic;
+  text-align: center;
+  opacity: 0.75;
+}
+
+/* ===== MENÚ DE ESCENARIOS (discreto, abajo a la derecha) ===== */
+.menu-magico {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 50;
+}
+/* Mientras se lee la carta de bienvenida no se muestra */
+#carta ~ .menu-magico {
+  display: none;
+}
+.menu-boton {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--noche-oro);
+  border-radius: 50%;
+  background: rgba(16, 13, 24, 0.85);
+  color: var(--noche-oro);
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+.menu-boton svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+.menu-lista {
+  position: absolute;
+  right: 0;
+  bottom: 62px;
+  min-width: 220px;
+  padding: 8px;
+  list-style: none;
+  border: 1px solid rgba(215, 183, 122, 0.5);
+  border-radius: 10px;
+  background: rgba(16, 13, 24, 0.95);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+  text-align: left;
+  animation: emerger 0.3s ease;
+}
+.menu-lista a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-family: var(--font-carta);
+  font-size: 1.05rem;
+  color: var(--noche-pergamino);
+  text-decoration: none;
+}
+.menu-lista a:hover,
+.menu-lista a:focus-visible {
+  outline: none;
+  background: rgba(215, 183, 122, 0.15);
+  color: var(--noche-oro);
 }
 
 /* ===== FOOTER ===== */
-footer {
-  padding: 20px;
-  text-align: center;
-  font-size: 0.8rem;
+/* Pie de Mirai: el resto del estilo está en pie-mirai.css */
+.pie-mirai {
+  padding-bottom: 96px;
+  border-top: 1px solid rgba(215, 183, 122, 0.25);
+  background: var(--noche-negro);
+  color: rgba(232, 213, 169, 0.75);
+  --pie-titulo: var(--font-carta);
+  --pie-acento: var(--noche-oro);
 }
-footer a {
+
+@keyframes emerger {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes llegar {
+  from {
+    transform: translateX(70%);
+  }
+}
+@keyframes traqueteo {
+  to {
+    transform: translateY(1px);
+  }
+}
+@keyframes vapor {
+  from {
+    transform: translate(-50%, 0) scale(0.4);
+    opacity: 0.9;
+  }
+  to {
+    transform: translate(-130%, -90px) scale(3);
+    opacity: 0;
+  }
+}
+@keyframes sellar {
+  50% {
+    transform: scale(0.92);
+  }
+}
+@keyframes bocanada {
+  from {
+    transform: translate(-50%, 0) scale(0.3);
+    opacity: 1;
+  }
+  to {
+    transform: translate(-50%, -60px) scale(2.5);
+    opacity: 0;
+  }
+}
+@keyframes hoja {
+  to {
+    transform: translate(40px, 1400px) rotate(540deg);
+  }
+}
+@keyframes pisada {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  8%,
+  40% {
+    opacity: 0.85;
+  }
+  60% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aparece,
+  .boleto {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+  .en-vista .tren,
+  .tren-cuerpo,
+  .vapor,
+  .hoja,
+  .boton-oro.pitando,
+  .boton-oro.pitando::after,
+  .menu-lista,
+  .boveda-info {
+    animation: none;
+  }
+  .vapor,
+  .hoja {
+    display: none;
+  }
+  .huella {
+    animation: none;
+    opacity: 0.6;
+  }
+  .arbol path {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+  .boveda-puerta,
+  .rueda,
+  .mapa-hoja {
+    transition-duration: 0.01s;
+    transition-delay: 0s;
+  }
+}
+
+@keyframes titilar {
+  to {
+    opacity: 0.25;
+  }
+}
+
+/* ===== CALENDARIO ===== */
+.calendario {
+  max-width: 340px;
+  margin: 22px auto 0;
+  padding: 18px 16px 20px;
+  border: 1px solid rgba(215, 183, 122, 0.4);
+  border-radius: 8px;
+  background: url("../img/pergamino.webp") center / cover;
+  color: var(--color-tinta);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+}
+.calendario-mes {
+  font-family: var(--font-title);
+  font-size: 1.35rem;
+  text-transform: capitalize;
+}
+.calendario-semana,
+.calendario-dias {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-top: 10px;
+  font-family: var(--font-carta);
+  font-size: 1.05rem;
+}
+.calendario-semana {
+  font-weight: 600;
   color: var(--color-primary);
+}
+.calendario-dias span {
+  padding: 5px 0;
+}
+.calendario-dias .gran-dia {
+  border-radius: 50%;
+  background: var(--color-cera);
+  color: #f7eed6;
+  box-shadow: 0 0 0 3px rgba(122, 13, 18, 0.25);
+}
+.calendario-nota {
+  margin-top: 16px;
+  font-family: var(--font-carta);
+  font-style: italic;
+}
+.calendario-botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 12px;
+}
+
+/* ===== PASE DE BOLETOS (solo con ?id=) ===== */
+.escena-pase {
+  padding: 24px 24px 8px;
+}
+.escena-pase:has(.pase[hidden]) {
+  display: none;
+}
+.pase {
+  max-width: 330px;
+  margin: 0 auto;
+  padding: 26px 22px;
+  border: 1px solid var(--noche-oro);
+  outline: 1px solid rgba(215, 183, 122, 0.35);
+  outline-offset: 5px;
+  border-radius: 6px;
+  background: url("../img/pergamino.webp") center / cover;
+  color: var(--color-tinta);
+  text-align: center;
+}
+.pase-escudo {
+  width: 64px;
+  height: auto;
+}
+.pase-titulo {
+  margin-top: 6px;
+  font-family: var(--font-title);
+  font-size: 1.3rem;
+}
+.pase-reservado {
+  margin-top: 8px;
+  font-family: var(--font-carta);
+  font-style: italic;
+}
+.pase:not([data-estado="listo"]) .pase-reservado {
+  display: none;
+}
+.pase-nombre {
+  margin-top: 4px;
+  font-family: var(--font-nombre);
+  font-size: 2.2rem;
+  line-height: 1.2;
+  color: var(--color-primary);
+}
+.pase-lugares {
+  font-family: var(--font-carta);
+  font-size: 1.1rem;
 }
