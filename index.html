@@ -326,6 +326,26 @@
         </section>
         {{/vestimenta}}
 
+        <!-- CRONOGRAMA: el horario del día en pergamino -->
+        {{#cronograma}}
+        <section class="escena escena-horario">
+          <h2 class="aparece">{{cronograma.titulo}}</h2>
+          <ol class="horario nota-pergamino aparece" style="--n: 1">
+            {{#cronograma.momentos}}<li><span class="horario-hora">{{hora}}</span><span>{{momento}}</span></li>{{/cronograma.momentos}}
+          </ol>
+        </section>
+        {{/cronograma}}
+
+        <!-- INSTAGRAM: el hashtag de la noche -->
+        {{#instagram}}
+        <section class="escena escena-insta">
+          <h2 class="aparece">{{instagram.titulo}}</h2>
+          <p class="aparece" style="--n: 1">{{instagram.texto}}</p>
+          <p class="insta-tag aparece" style="--n: 2">{{instagram.hashtag}}</p>
+          <a class="boton-oro aparece" style="--n: 3" href="{{instagram.link}}" target="_blank" rel="noopener">{{instagram.boton}}</a>
+        </section>
+        {{/instagram}}
+
         <!-- 9. PADRES Y PADRINOS · ÁRBOL FAMILIAR: retratos en marcos dorados sobre un árbol que se dibuja.
              Sin foto se muestra una silueta; las fotos van en familia.grupos[].personas[].foto -->
         {{#familia}}

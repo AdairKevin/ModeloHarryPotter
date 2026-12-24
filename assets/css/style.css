@@ -1154,6 +1154,52 @@
   rotate: -1.5deg;
 }
 
+/* ===== CRONOGRAMA: horario en pergamino ===== */
+.escena-horario {
+  background: linear-gradient(var(--hp-negro), #241b2a 50%, var(--hp-negro));
+}
+.horario {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  text-align: left;
+  rotate: 1deg;
+}
+.horario li {
+  display: grid;
+  grid-template-columns: 6.5em 1fr;
+  gap: 10px;
+  align-items: baseline;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed rgba(110, 60, 15, 0.35);
+}
+.horario li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.horario-hora {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #7a4a17;
+}
+
+/* ===== INSTAGRAM ===== */
+.escena-insta {
+  text-align: center;
+}
+.insta-tag {
+  display: inline-block;
+  max-width: 100%;
+  margin: 18px auto 22px;
+  padding: 12px 22px;
+  border: 1px solid var(--hp-oro);
+  border-radius: 4px;
+  font-family: var(--font-carta);
+  font-size: 1.35rem;
+  color: var(--hp-oro);
+  overflow-wrap: anywhere;
+}
+
 /* ===== PADRES Y PADRINOS · ÁRBOL FAMILIAR ===== */
 .escena-arbol {
   background:
@@ -1829,4 +1875,12 @@ footer a {
   .progress {
     transition: none;
   }
+}
+
+/* El hashtag va en su propia línea, centrado sobre el botón */
+.insta-tag {
+  display: flex;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
 }

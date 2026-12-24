@@ -116,6 +116,38 @@
     "titulo": "Código de vestimenta",
     "texto": "Código de vestimenta y colores reservados."
   },
+  "cronograma": {
+    "titulo": "Horario del día",
+    "momentos": [
+      {
+        "hora": "4:00 p. m.",
+        "momento": "Ceremonia"
+      },
+      {
+        "hora": "5:30 p. m.",
+        "momento": "Llegada al gran salón"
+      },
+      {
+        "hora": "6:30 p. m.",
+        "momento": "Cena"
+      },
+      {
+        "hora": "8:00 p. m.",
+        "momento": "Vals y brindis"
+      },
+      {
+        "hora": "9:00 p. m.",
+        "momento": "¡A bailar!"
+      }
+    ]
+  },
+  "instagram": {
+    "titulo": "Fotos que se mueven",
+    "texto": "Comparte tus fotos de la noche con este hashtag.",
+    "hashtag": "#XVdeHechizo",
+    "link": "https://www.instagram.com/",
+    "boton": "Abrir Instagram"
+  },
   "familia": {
     "titulo": "Las personas que han sido parte de mi historia",
     "grupos": [
