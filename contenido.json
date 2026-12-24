@@ -4,7 +4,7 @@
     "titulo": "Modelo Harry Potter"
   },
   "evento": {
-    "inicio": "2027-01-01T16:00",
+    "inicio": "2027-10-30T16:00",
     "duracionHoras": 6
   },
   "sobre": {
@@ -80,7 +80,7 @@
   "ubicaciones": {
     "titulo": "Tu próximo destino: una noche inolvidable",
     "anden": "Andén 15 ¾",
-    "fecha": "Sáb 01 · Ene · 2027",
+    "fecha": "Sáb 30 · Oct · 2027",
     "etiquetas": {
       "fecha": "Fecha",
       "hora": "Hora",
@@ -92,7 +92,7 @@
         "salon": "Nombre del lugar",
         "direccion": "Dirección del lugar",
         "hora": "16:00 hrs",
-        "mapa": "",
+        "mapa": "https://maps.google.com/?q=Castillo+de+Chapultepec",
         "boton": "Ver ubicación"
       },
       {
@@ -100,7 +100,7 @@
         "salon": "Nombre del salón",
         "direccion": "Dirección del salón",
         "hora": "18:00 hrs",
-        "mapa": "",
+        "mapa": "https://maps.google.com/?q=Salon+de+eventos",
         "boton": "Ver ubicación"
       }
     ]
@@ -232,7 +232,7 @@
     "titulo": "¿Nos acompañas en esta aventura?",
     "frase": "Despliega el mapa y déjanos saber si vendrás.",
     "botonMapa": "Desplegar el mapa",
-    "whatsapp": "",
+    "whatsapp": "525500000000",
     "campoNombre": "Nombre del invitado",
     "campoAsistencia": "¿Asistirás?",
     "si": "Sí, ahí estaré",
